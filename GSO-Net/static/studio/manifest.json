@@ -1,0 +1,809 @@
+{
+  "grid_n": 64,
+  "developable": [
+    {
+      "id": "dev_9990",
+      "title": "Case #9990 \u00b7 Gentle Ridge",
+      "desc": "Smooth gentle ridge surface (K_A = 501, lowest initial curvature)",
+      "ka_in": 0.13,
+      "methods": {
+        "input": {
+          "label": "Raw Input",
+          "desc": "Input",
+          "file": "meshes/dev_9990_input.bin",
+          "ka": 0.1306,
+          "ka_in": 0.1306,
+          "ka_reduction_pct": 0.0,
+          "dh_pct": 0.0,
+          "fair": 0.000558,
+          "fair_in": 0.000558
+        },
+        "tno": {
+          "label": "TNO (C++, 38.3s)",
+          "desc": "Traditional Numerical Opt.",
+          "file": "meshes/dev_9990_tno.bin",
+          "ka": 0.004,
+          "ka_in": 0.1306,
+          "ka_reduction_pct": 96.95,
+          "dh_pct": 0.5117,
+          "fair": 0.000381,
+          "fair_in": 0.000558
+        },
+        "net_s": {
+          "label": "Net-S (ONNX, 0.013s)",
+          "desc": "Single-Stage GSO-Net",
+          "file": "meshes/dev_9990_net_s.bin",
+          "ka": 0.0081,
+          "ka_in": 0.1306,
+          "ka_reduction_pct": 93.78,
+          "dh_pct": 0.4777,
+          "fair": 0.000454,
+          "fair_in": 0.000558
+        },
+        "net_c": {
+          "label": "Net-C (ONNX, 0.013s)",
+          "desc": "Coarse Stage GSO-Net",
+          "file": "meshes/dev_9990_net_c.bin",
+          "ka": 0.0127,
+          "ka_in": 0.1306,
+          "ka_reduction_pct": 90.27,
+          "dh_pct": 0.3689,
+          "fair": 0.000491,
+          "fair_in": 0.000558
+        },
+        "net_cf": {
+          "label": "Net-CF (ONNX, 0.026s)",
+          "desc": "Coarse-to-Fine GSO-Net",
+          "file": "meshes/dev_9990_net_cf.bin",
+          "ka": 0.0067,
+          "ka_in": 0.1306,
+          "ka_reduction_pct": 94.89,
+          "dh_pct": 0.4386,
+          "fair": 0.000478,
+          "fair_in": 0.000558
+        }
+      },
+      "thumb": "thumbs/dev_9990.png"
+    },
+    {
+      "id": "dev_2827",
+      "title": "Case #2827 \u00b7 Asymmetric Saddle",
+      "desc": "Moderate saddle with negative Gaussian curvature dominant (K_A = 999)",
+      "ka_in": 0.26,
+      "methods": {
+        "input": {
+          "label": "Raw Input",
+          "desc": "Input",
+          "file": "meshes/dev_2827_input.bin",
+          "ka": 0.26,
+          "ka_in": 0.26,
+          "ka_reduction_pct": 0.0,
+          "dh_pct": 0.0,
+          "fair": 0.001338,
+          "fair_in": 0.001338
+        },
+        "tno": {
+          "label": "TNO (C++, 38.3s)",
+          "desc": "Traditional Numerical Opt.",
+          "file": "meshes/dev_2827_tno.bin",
+          "ka": 0.0186,
+          "ka_in": 0.26,
+          "ka_reduction_pct": 92.83,
+          "dh_pct": 0.6631,
+          "fair": 0.001082,
+          "fair_in": 0.001338
+        },
+        "net_s": {
+          "label": "Net-S (ONNX, 0.013s)",
+          "desc": "Single-Stage GSO-Net",
+          "file": "meshes/dev_2827_net_s.bin",
+          "ka": 0.0387,
+          "ka_in": 0.26,
+          "ka_reduction_pct": 85.13,
+          "dh_pct": 0.5031,
+          "fair": 0.001221,
+          "fair_in": 0.001338
+        },
+        "net_c": {
+          "label": "Net-C (ONNX, 0.013s)",
+          "desc": "Coarse Stage GSO-Net",
+          "file": "meshes/dev_2827_net_c.bin",
+          "ka": 0.0315,
+          "ka_in": 0.26,
+          "ka_reduction_pct": 87.89,
+          "dh_pct": 0.3663,
+          "fair": 0.001285,
+          "fair_in": 0.001338
+        },
+        "net_cf": {
+          "label": "Net-CF (ONNX, 0.026s)",
+          "desc": "Coarse-to-Fine GSO-Net",
+          "file": "meshes/dev_2827_net_cf.bin",
+          "ka": 0.0236,
+          "ka_in": 0.26,
+          "ka_reduction_pct": 90.92,
+          "dh_pct": 0.4489,
+          "fair": 0.001272,
+          "fair_in": 0.001338
+        }
+      },
+      "thumb": "thumbs/dev_2827.png"
+    },
+    {
+      "id": "dev_2808",
+      "title": "Case #2808 \u00b7 Double-Curved Wave",
+      "desc": "Compound positive/negative curvature wave patch (K_A = 1,410)",
+      "ka_in": 0.37,
+      "methods": {
+        "input": {
+          "label": "Raw Input",
+          "desc": "Input",
+          "file": "meshes/dev_2808_input.bin",
+          "ka": 0.3673,
+          "ka_in": 0.3673,
+          "ka_reduction_pct": 0.0,
+          "dh_pct": 0.0,
+          "fair": 0.001385,
+          "fair_in": 0.001385
+        },
+        "tno": {
+          "label": "TNO (C++, 38.3s)",
+          "desc": "Traditional Numerical Opt.",
+          "file": "meshes/dev_2808_tno.bin",
+          "ka": 0.038,
+          "ka_in": 0.3673,
+          "ka_reduction_pct": 89.65,
+          "dh_pct": 0.9494,
+          "fair": 0.000996,
+          "fair_in": 0.001385
+        },
+        "net_s": {
+          "label": "Net-S (ONNX, 0.013s)",
+          "desc": "Single-Stage GSO-Net",
+          "file": "meshes/dev_2808_net_s.bin",
+          "ka": 0.0287,
+          "ka_in": 0.3673,
+          "ka_reduction_pct": 92.19,
+          "dh_pct": 0.7495,
+          "fair": 0.001218,
+          "fair_in": 0.001385
+        },
+        "net_c": {
+          "label": "Net-C (ONNX, 0.013s)",
+          "desc": "Coarse Stage GSO-Net",
+          "file": "meshes/dev_2808_net_c.bin",
+          "ka": 0.0457,
+          "ka_in": 0.3673,
+          "ka_reduction_pct": 87.55,
+          "dh_pct": 0.5375,
+          "fair": 0.001313,
+          "fair_in": 0.001385
+        },
+        "net_cf": {
+          "label": "Net-CF (ONNX, 0.026s)",
+          "desc": "Coarse-to-Fine GSO-Net",
+          "file": "meshes/dev_2808_net_cf.bin",
+          "ka": 0.0328,
+          "ka_in": 0.3673,
+          "ka_reduction_pct": 91.07,
+          "dh_pct": 0.6519,
+          "fair": 0.001297,
+          "fair_in": 0.001385
+        }
+      },
+      "thumb": "thumbs/dev_2808.png"
+    },
+    {
+      "id": "dev_5065",
+      "title": "Case #5065 \u00b7 Steep Multi-Fold",
+      "desc": "Steep undulating fold where TNO distorts shape substantially (K_A = 2,023)",
+      "ka_in": 0.53,
+      "methods": {
+        "input": {
+          "label": "Raw Input",
+          "desc": "Input",
+          "file": "meshes/dev_5065_input.bin",
+          "ka": 0.5258,
+          "ka_in": 0.5258,
+          "ka_reduction_pct": 0.0,
+          "dh_pct": 0.0,
+          "fair": 0.001558,
+          "fair_in": 0.001558
+        },
+        "tno": {
+          "label": "TNO (C++, 38.3s)",
+          "desc": "Traditional Numerical Opt.",
+          "file": "meshes/dev_5065_tno.bin",
+          "ka": 0.0313,
+          "ka_in": 0.5258,
+          "ka_reduction_pct": 94.05,
+          "dh_pct": 0.8035,
+          "fair": 0.000829,
+          "fair_in": 0.001558
+        },
+        "net_s": {
+          "label": "Net-S (ONNX, 0.013s)",
+          "desc": "Single-Stage GSO-Net",
+          "file": "meshes/dev_5065_net_s.bin",
+          "ka": 0.0238,
+          "ka_in": 0.5258,
+          "ka_reduction_pct": 95.48,
+          "dh_pct": 0.7171,
+          "fair": 0.001004,
+          "fair_in": 0.001558
+        },
+        "net_c": {
+          "label": "Net-C (ONNX, 0.013s)",
+          "desc": "Coarse Stage GSO-Net",
+          "file": "meshes/dev_5065_net_c.bin",
+          "ka": 0.0493,
+          "ka_in": 0.5258,
+          "ka_reduction_pct": 90.62,
+          "dh_pct": 0.5046,
+          "fair": 0.001055,
+          "fair_in": 0.001558
+        },
+        "net_cf": {
+          "label": "Net-CF (ONNX, 0.026s)",
+          "desc": "Coarse-to-Fine GSO-Net",
+          "file": "meshes/dev_5065_net_cf.bin",
+          "ka": 0.027,
+          "ka_in": 0.5258,
+          "ka_reduction_pct": 94.86,
+          "dh_pct": 0.6292,
+          "fair": 0.001036,
+          "fair_in": 0.001558
+        }
+      },
+      "thumb": "thumbs/dev_5065.png"
+    },
+    {
+      "id": "dev_9923",
+      "title": "Case #9923 \u00b7 Deep Anticlastic",
+      "desc": "Strong hyperbolic curvature saddle stress test (K_A = 2,535)",
+      "ka_in": 0.66,
+      "methods": {
+        "input": {
+          "label": "Raw Input",
+          "desc": "Input",
+          "file": "meshes/dev_9923_input.bin",
+          "ka": 0.6597,
+          "ka_in": 0.6597,
+          "ka_reduction_pct": 0.0,
+          "dh_pct": 0.0,
+          "fair": 0.00119,
+          "fair_in": 0.00119
+        },
+        "tno": {
+          "label": "TNO (C++, 38.3s)",
+          "desc": "Traditional Numerical Opt.",
+          "file": "meshes/dev_9923_tno.bin",
+          "ka": 0.0463,
+          "ka_in": 0.6597,
+          "ka_reduction_pct": 92.99,
+          "dh_pct": 1.4453,
+          "fair": 0.000652,
+          "fair_in": 0.00119
+        },
+        "net_s": {
+          "label": "Net-S (ONNX, 0.013s)",
+          "desc": "Single-Stage GSO-Net",
+          "file": "meshes/dev_9923_net_s.bin",
+          "ka": 0.0502,
+          "ka_in": 0.6597,
+          "ka_reduction_pct": 92.4,
+          "dh_pct": 0.948,
+          "fair": 0.000888,
+          "fair_in": 0.00119
+        },
+        "net_c": {
+          "label": "Net-C (ONNX, 0.013s)",
+          "desc": "Coarse Stage GSO-Net",
+          "file": "meshes/dev_9923_net_c.bin",
+          "ka": 0.0661,
+          "ka_in": 0.6597,
+          "ka_reduction_pct": 89.99,
+          "dh_pct": 0.7195,
+          "fair": 0.001106,
+          "fair_in": 0.00119
+        },
+        "net_cf": {
+          "label": "Net-CF (ONNX, 0.026s)",
+          "desc": "Coarse-to-Fine GSO-Net",
+          "file": "meshes/dev_9923_net_cf.bin",
+          "ka": 0.047,
+          "ka_in": 0.6597,
+          "ka_reduction_pct": 92.87,
+          "dh_pct": 0.8613,
+          "fair": 0.001088,
+          "fair_in": 0.00119
+        }
+      },
+      "thumb": "thumbs/dev_9923.png"
+    },
+    {
+      "id": "dev_4196",
+      "title": "Case #4196 \u00b7 Extreme Complexity",
+      "desc": "Highest complexity freeform benchmark surface in paper comparison (K_A = 3,057)",
+      "ka_in": 0.8,
+      "methods": {
+        "input": {
+          "label": "Raw Input",
+          "desc": "Input",
+          "file": "meshes/dev_4196_input.bin",
+          "ka": 0.7952,
+          "ka_in": 0.7952,
+          "ka_reduction_pct": 0.0,
+          "dh_pct": 0.0,
+          "fair": 0.001283,
+          "fair_in": 0.001283
+        },
+        "tno": {
+          "label": "TNO (C++, 38.3s)",
+          "desc": "Traditional Numerical Opt.",
+          "file": "meshes/dev_4196_tno.bin",
+          "ka": 0.0649,
+          "ka_in": 0.7952,
+          "ka_reduction_pct": 91.84,
+          "dh_pct": 1.4638,
+          "fair": 0.000651,
+          "fair_in": 0.001283
+        },
+        "net_s": {
+          "label": "Net-S (ONNX, 0.013s)",
+          "desc": "Single-Stage GSO-Net",
+          "file": "meshes/dev_4196_net_s.bin",
+          "ka": 0.0493,
+          "ka_in": 0.7952,
+          "ka_reduction_pct": 93.8,
+          "dh_pct": 0.9962,
+          "fair": 0.000839,
+          "fair_in": 0.001283
+        },
+        "net_c": {
+          "label": "Net-C (ONNX, 0.013s)",
+          "desc": "Coarse Stage GSO-Net",
+          "file": "meshes/dev_4196_net_c.bin",
+          "ka": 0.0729,
+          "ka_in": 0.7952,
+          "ka_reduction_pct": 90.84,
+          "dh_pct": 0.6393,
+          "fair": 0.001036,
+          "fair_in": 0.001283
+        },
+        "net_cf": {
+          "label": "Net-CF (ONNX, 0.026s)",
+          "desc": "Coarse-to-Fine GSO-Net",
+          "file": "meshes/dev_4196_net_cf.bin",
+          "ka": 0.0534,
+          "ka_in": 0.7952,
+          "ka_reduction_pct": 93.29,
+          "dh_pct": 0.8284,
+          "fair": 0.000992,
+          "fair_in": 0.001283
+        }
+      },
+      "thumb": "thumbs/dev_4196.png"
+    }
+  ],
+  "flatten": [
+    {
+      "id": "flat_9990",
+      "title": "Case #9990 \u00b7 Gentle Ridge",
+      "desc": "Smooth gentle ridge surface (K_A = 501, lowest initial curvature)",
+      "methods": {
+        "input": {
+          "label": "3D Input",
+          "desc": "Original 3D Surface",
+          "file": "meshes/flat_9990_input.bin",
+          "ka": 0.1306,
+          "iso_cell": 0.0
+        },
+        "init": {
+          "label": "Flatten-Init (0.002s)",
+          "desc": "Uniform Planar Initialization",
+          "file": "meshes/flat_9990_init.bin",
+          "iso_cell": 0.003029,
+          "iso_init": 0.003029,
+          "iso_reduction_pct": 0.0,
+          "fair": 0.0
+        },
+        "tno": {
+          "label": "TNO (C++, 4.235s)",
+          "desc": "Traditional Numerical Flattening",
+          "file": "meshes/flat_9990_tno.bin",
+          "iso_cell": 0.000226,
+          "iso_init": 0.003029,
+          "iso_reduction_pct": 92.53,
+          "fair": 0.000178
+        },
+        "net": {
+          "label": "Net (ONNX, 0.015s)",
+          "desc": "Unweighted GSO-Net Flatten",
+          "file": "meshes/flat_9990_net.bin",
+          "iso_cell": 0.000246,
+          "iso_init": 0.003029,
+          "iso_reduction_pct": 91.89,
+          "fair": 0.000382
+        },
+        "net_w": {
+          "label": "Net-W (ONNX, 0.015s)",
+          "desc": "Curvature-Weighted GSO-Net",
+          "file": "meshes/flat_9990_net_w.bin",
+          "iso_cell": 0.000203,
+          "iso_init": 0.003029,
+          "iso_reduction_pct": 93.28,
+          "fair": 0.000318
+        }
+      },
+      "thumb": "thumbs/flat_9990.png"
+    },
+    {
+      "id": "flat_2827",
+      "title": "Case #2827 \u00b7 Asymmetric Saddle",
+      "desc": "Moderate saddle with negative Gaussian curvature dominant (K_A = 999)",
+      "methods": {
+        "input": {
+          "label": "3D Input",
+          "desc": "Original 3D Surface",
+          "file": "meshes/flat_2827_input.bin",
+          "ka": 0.26,
+          "iso_cell": 0.0
+        },
+        "init": {
+          "label": "Flatten-Init (0.002s)",
+          "desc": "Uniform Planar Initialization",
+          "file": "meshes/flat_2827_init.bin",
+          "iso_cell": 0.009371,
+          "iso_init": 0.009371,
+          "iso_reduction_pct": 0.0,
+          "fair": 0.0
+        },
+        "tno": {
+          "label": "TNO (C++, 4.235s)",
+          "desc": "Traditional Numerical Flattening",
+          "file": "meshes/flat_2827_tno.bin",
+          "iso_cell": 0.000256,
+          "iso_init": 0.009371,
+          "iso_reduction_pct": 97.27,
+          "fair": 0.000648
+        },
+        "net": {
+          "label": "Net (ONNX, 0.015s)",
+          "desc": "Unweighted GSO-Net Flatten",
+          "file": "meshes/flat_2827_net.bin",
+          "iso_cell": 0.000334,
+          "iso_init": 0.009371,
+          "iso_reduction_pct": 96.44,
+          "fair": 0.000771
+        },
+        "net_w": {
+          "label": "Net-W (ONNX, 0.015s)",
+          "desc": "Curvature-Weighted GSO-Net",
+          "file": "meshes/flat_2827_net_w.bin",
+          "iso_cell": 0.000304,
+          "iso_init": 0.009371,
+          "iso_reduction_pct": 96.75,
+          "fair": 0.000706
+        }
+      },
+      "thumb": "thumbs/flat_2827.png"
+    },
+    {
+      "id": "flat_2808",
+      "title": "Case #2808 \u00b7 Double-Curved Wave",
+      "desc": "Compound positive/negative curvature wave patch (K_A = 1,410)",
+      "methods": {
+        "input": {
+          "label": "3D Input",
+          "desc": "Original 3D Surface",
+          "file": "meshes/flat_2808_input.bin",
+          "ka": 0.3673,
+          "iso_cell": 0.0
+        },
+        "init": {
+          "label": "Flatten-Init (0.002s)",
+          "desc": "Uniform Planar Initialization",
+          "file": "meshes/flat_2808_init.bin",
+          "iso_cell": 0.011149,
+          "iso_init": 0.011149,
+          "iso_reduction_pct": 0.0,
+          "fair": 0.0
+        },
+        "tno": {
+          "label": "TNO (C++, 4.235s)",
+          "desc": "Traditional Numerical Flattening",
+          "file": "meshes/flat_2808_tno.bin",
+          "iso_cell": 0.0005,
+          "iso_init": 0.011149,
+          "iso_reduction_pct": 95.52,
+          "fair": 0.000988
+        },
+        "net": {
+          "label": "Net (ONNX, 0.015s)",
+          "desc": "Unweighted GSO-Net Flatten",
+          "file": "meshes/flat_2808_net.bin",
+          "iso_cell": 0.000507,
+          "iso_init": 0.011149,
+          "iso_reduction_pct": 95.45,
+          "fair": 0.001051
+        },
+        "net_w": {
+          "label": "Net-W (ONNX, 0.015s)",
+          "desc": "Curvature-Weighted GSO-Net",
+          "file": "meshes/flat_2808_net_w.bin",
+          "iso_cell": 0.00037,
+          "iso_init": 0.011149,
+          "iso_reduction_pct": 96.68,
+          "fair": 0.001029
+        }
+      },
+      "thumb": "thumbs/flat_2808.png"
+    },
+    {
+      "id": "flat_5065",
+      "title": "Case #5065 \u00b7 Steep Multi-Fold",
+      "desc": "Steep undulating fold where TNO distorts shape substantially (K_A = 2,023)",
+      "methods": {
+        "input": {
+          "label": "3D Input",
+          "desc": "Original 3D Surface",
+          "file": "meshes/flat_5065_input.bin",
+          "ka": 0.5258,
+          "iso_cell": 0.0
+        },
+        "init": {
+          "label": "Flatten-Init (0.002s)",
+          "desc": "Uniform Planar Initialization",
+          "file": "meshes/flat_5065_init.bin",
+          "iso_cell": 0.006048,
+          "iso_init": 0.006048,
+          "iso_reduction_pct": 0.0,
+          "fair": 0.0
+        },
+        "tno": {
+          "label": "TNO (C++, 4.235s)",
+          "desc": "Traditional Numerical Flattening",
+          "file": "meshes/flat_5065_tno.bin",
+          "iso_cell": 0.000287,
+          "iso_init": 0.006048,
+          "iso_reduction_pct": 95.25,
+          "fair": 0.000682
+        },
+        "net": {
+          "label": "Net (ONNX, 0.015s)",
+          "desc": "Unweighted GSO-Net Flatten",
+          "file": "meshes/flat_5065_net.bin",
+          "iso_cell": 0.000504,
+          "iso_init": 0.006048,
+          "iso_reduction_pct": 91.67,
+          "fair": 0.000919
+        },
+        "net_w": {
+          "label": "Net-W (ONNX, 0.015s)",
+          "desc": "Curvature-Weighted GSO-Net",
+          "file": "meshes/flat_5065_net_w.bin",
+          "iso_cell": 0.000429,
+          "iso_init": 0.006048,
+          "iso_reduction_pct": 92.9,
+          "fair": 0.000857
+        }
+      },
+      "thumb": "thumbs/flat_5065.png"
+    },
+    {
+      "id": "flat_9923",
+      "title": "Case #9923 \u00b7 Deep Anticlastic",
+      "desc": "Strong hyperbolic curvature saddle stress test (K_A = 2,535)",
+      "methods": {
+        "input": {
+          "label": "3D Input",
+          "desc": "Original 3D Surface",
+          "file": "meshes/flat_9923_input.bin",
+          "ka": 0.6597,
+          "iso_cell": 0.0
+        },
+        "init": {
+          "label": "Flatten-Init (0.002s)",
+          "desc": "Uniform Planar Initialization",
+          "file": "meshes/flat_9923_init.bin",
+          "iso_cell": 0.00537,
+          "iso_init": 0.00537,
+          "iso_reduction_pct": 0.0,
+          "fair": 0.0
+        },
+        "tno": {
+          "label": "TNO (C++, 4.235s)",
+          "desc": "Traditional Numerical Flattening",
+          "file": "meshes/flat_9923_tno.bin",
+          "iso_cell": 0.000818,
+          "iso_init": 0.00537,
+          "iso_reduction_pct": 84.77,
+          "fair": 0.000575
+        },
+        "net": {
+          "label": "Net (ONNX, 0.015s)",
+          "desc": "Unweighted GSO-Net Flatten",
+          "file": "meshes/flat_9923_net.bin",
+          "iso_cell": 0.000376,
+          "iso_init": 0.00537,
+          "iso_reduction_pct": 93.0,
+          "fair": 0.000667
+        },
+        "net_w": {
+          "label": "Net-W (ONNX, 0.015s)",
+          "desc": "Curvature-Weighted GSO-Net",
+          "file": "meshes/flat_9923_net_w.bin",
+          "iso_cell": 0.000335,
+          "iso_init": 0.00537,
+          "iso_reduction_pct": 93.76,
+          "fair": 0.000631
+        }
+      },
+      "thumb": "thumbs/flat_9923.png"
+    },
+    {
+      "id": "flat_4196",
+      "title": "Case #4196 \u00b7 Extreme Complexity",
+      "desc": "Highest complexity freeform benchmark surface in paper comparison (K_A = 3,057)",
+      "methods": {
+        "input": {
+          "label": "3D Input",
+          "desc": "Original 3D Surface",
+          "file": "meshes/flat_4196_input.bin",
+          "ka": 0.7952,
+          "iso_cell": 0.0
+        },
+        "init": {
+          "label": "Flatten-Init (0.002s)",
+          "desc": "Uniform Planar Initialization",
+          "file": "meshes/flat_4196_init.bin",
+          "iso_cell": 0.004701,
+          "iso_init": 0.004701,
+          "iso_reduction_pct": 0.0,
+          "fair": 0.0
+        },
+        "tno": {
+          "label": "TNO (C++, 4.235s)",
+          "desc": "Traditional Numerical Flattening",
+          "file": "meshes/flat_4196_tno.bin",
+          "iso_cell": 0.000703,
+          "iso_init": 0.004701,
+          "iso_reduction_pct": 85.05,
+          "fair": 0.000524
+        },
+        "net": {
+          "label": "Net (ONNX, 0.015s)",
+          "desc": "Unweighted GSO-Net Flatten",
+          "file": "meshes/flat_4196_net.bin",
+          "iso_cell": 0.000441,
+          "iso_init": 0.004701,
+          "iso_reduction_pct": 90.61,
+          "fair": 0.000626
+        },
+        "net_w": {
+          "label": "Net-W (ONNX, 0.015s)",
+          "desc": "Curvature-Weighted GSO-Net",
+          "file": "meshes/flat_4196_net_w.bin",
+          "iso_cell": 0.000394,
+          "iso_init": 0.004701,
+          "iso_reduction_pct": 91.63,
+          "fair": 0.000574
+        }
+      },
+      "thumb": "thumbs/flat_4196.png"
+    }
+  ],
+  "denoise": [
+    {
+      "id": "den_9987",
+      "title": "Case #9987 \u00b7 Complex Saddle (K_A = 3,165)",
+      "desc": "High-curvature double-curved saddle across \u03c3 \u2208 {0.001, 0.005, 0.010, 0.015}",
+      "clean_file": "meshes/den_9987_clean.bin",
+      "ka_clean": 0.82,
+      "fair_clean": 0.00102,
+      "levels": {
+        "0.001": {
+          "sigma": 0.001,
+          "noisy_file": "meshes/den_9987_n0.001.bin",
+          "opt_file": "meshes/den_9987_opt0.001.bin",
+          "normal_noisy_deg": 3.385,
+          "normal_opt_deg": 0.62,
+          "normal_reduction_pct": 81.68,
+          "dh_pct": 0.0289,
+          "fair_noisy": 0.005723,
+          "fair_opt": 0.000988
+        },
+        "0.005": {
+          "sigma": 0.005,
+          "noisy_file": "meshes/den_9987_n0.005.bin",
+          "opt_file": "meshes/den_9987_opt0.005.bin",
+          "normal_noisy_deg": 17.303,
+          "normal_opt_deg": 1.345,
+          "normal_reduction_pct": 92.22,
+          "dh_pct": 0.0782,
+          "fair_noisy": 0.028291,
+          "fair_opt": 0.001156
+        },
+        "0.010": {
+          "sigma": 0.01,
+          "noisy_file": "meshes/den_9987_n0.010.bin",
+          "opt_file": "meshes/den_9987_opt0.010.bin",
+          "normal_noisy_deg": 39.477,
+          "normal_opt_deg": 2.137,
+          "normal_reduction_pct": 94.59,
+          "dh_pct": 0.1351,
+          "fair_noisy": 0.056697,
+          "fair_opt": 0.001417
+        },
+        "0.015": {
+          "sigma": 0.015,
+          "noisy_file": "meshes/den_9987_n0.015.bin",
+          "opt_file": "meshes/den_9987_opt0.015.bin",
+          "normal_noisy_deg": 57.7,
+          "normal_opt_deg": 2.963,
+          "normal_reduction_pct": 94.86,
+          "dh_pct": 0.1955,
+          "fair_noisy": 0.084806,
+          "fair_opt": 0.001583
+        }
+      },
+      "thumb": "thumbs/den_9987.png"
+    },
+    {
+      "id": "den_10067",
+      "title": "Case #10067 \u00b7 Freeform Wave (K_A = 891)",
+      "desc": "Smooth architectural wave benchmark across \u03c3 \u2208 {0.001, 0.005, 0.010, 0.015}",
+      "clean_file": "meshes/den_10067_clean.bin",
+      "ka_clean": 0.23,
+      "fair_clean": 0.000957,
+      "levels": {
+        "0.001": {
+          "sigma": 0.001,
+          "noisy_file": "meshes/den_10067_n0.001.bin",
+          "opt_file": "meshes/den_10067_opt0.001.bin",
+          "normal_noisy_deg": 3.122,
+          "normal_opt_deg": 0.544,
+          "normal_reduction_pct": 82.59,
+          "dh_pct": 0.0241,
+          "fair_noisy": 0.005763,
+          "fair_opt": 0.000953
+        },
+        "0.005": {
+          "sigma": 0.005,
+          "noisy_file": "meshes/den_10067_n0.005.bin",
+          "opt_file": "meshes/den_10067_opt0.005.bin",
+          "normal_noisy_deg": 16.058,
+          "normal_opt_deg": 1.124,
+          "normal_reduction_pct": 93.0,
+          "dh_pct": 0.0666,
+          "fair_noisy": 0.028167,
+          "fair_opt": 0.001132
+        },
+        "0.010": {
+          "sigma": 0.01,
+          "noisy_file": "meshes/den_10067_n0.010.bin",
+          "opt_file": "meshes/den_10067_opt0.010.bin",
+          "normal_noisy_deg": 35.27,
+          "normal_opt_deg": 2.012,
+          "normal_reduction_pct": 94.29,
+          "dh_pct": 0.123,
+          "fair_noisy": 0.05686,
+          "fair_opt": 0.001371
+        },
+        "0.015": {
+          "sigma": 0.015,
+          "noisy_file": "meshes/den_10067_n0.015.bin",
+          "opt_file": "meshes/den_10067_opt0.015.bin",
+          "normal_noisy_deg": 53.735,
+          "normal_opt_deg": 2.77,
+          "normal_reduction_pct": 94.84,
+          "dh_pct": 0.1786,
+          "fair_noisy": 0.08501,
+          "fair_opt": 0.001543
+        }
+      },
+      "thumb": "thumbs/den_10067.png"
+    }
+  ]
+}

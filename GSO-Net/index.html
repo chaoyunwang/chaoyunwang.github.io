@@ -1,313 +1,705 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="description"
-        content="GSO-Net: Grid Surface Optimization via Learning Geometric Constraints">
-  <meta name="keywords" content="Nerfies, D-NeRF, NeRF">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GSO-Net: Grid Surface Optimization via Learning Geometric Constraints</title>
-
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GSO-Net | Grid Surface Optimization via Learning Geometric Constraints (AAAI 2024)</title>
+  <meta name="description" content="Official project page and interactive 3D ONNX Studio for GSO-Net: Grid Surface Optimization via Learning Geometric Constraints (AAAI 2024)." />
+  <link rel="icon" href="./static/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./static/css/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
     }
-
-    gtag('js', new Date());
-
-    gtag('config', 'G-PYVRSFMDRL');
   </script>
-
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-        rel="stylesheet">
-
-  <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="icon" href="./static/images/favicon.svg">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <script src="./static/js/index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+  <script src="./static/js/hf_config.js"></script>
 </head>
 <body>
+  <header class="topbar" id="top">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">GSO-Net</span>
+        <span class="brand-sub">AAAI 2024</span>
+      </a>
+      <nav class="nav-links" aria-label="Section navigation">
+        <a href="#abstract">Overview</a>
+        <a href="#studio">3D ONNX Studio</a>
+        <a href="#method">Methodology</a>
+        <a href="#analysis">Quantitative Analysis</a>
+        <a href="#results">Visual Gallery</a>
+        <a href="#models">Model Zoo &amp; Code</a>
+        <a href="#citation">BibTeX</a>
+      </nav>
+    </div>
+  </header>
 
-<section class="hero">
-  <div class="hero-body">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered">
-        <div class="column has-text-centered">
-          <h1 class="title is-2 publication-title">GSO-Net: Grid Surface Optimization via Learning Geometric Constraints</h1>
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="venue-pill">
+          <span class="dot"></span>
+          <span>AAAI Conference on Artificial Intelligence &middot; Vol. 38(8), pp. 8163&ndash;8171, 2024</span>
+        </div>
 
-          <div class="is-size-3 Conference name">
-            <span class="author-block">AAAI2024</span>
+        <h1 class="hero-title">
+          GSO-Net: Grid Surface Optimization<br />via Learning Geometric Constraints
+        </h1>
+
+        <div class="authors">
+          <span><a href="https://chaoyunwang.github.io/" target="_blank" rel="noopener">Chaoyun Wang</a><sup>1,2,3</sup></span>
+          <span><a href="https://gr.xjtu.edu.cn/en/web/jxin/2" target="_blank" rel="noopener">Jingmin Xin</a><sup>1,2,3</sup></span>
+          <span><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=iqMe3p8AAAAJ" target="_blank" rel="noopener">Nanning Zheng</a><sup>1,2,3</sup></span>
+          <span><a href="https://caiguijiang.github.io/" target="_blank" rel="noopener">Caigui Jiang</a><sup>1,2,3*</sup></span>
+        </div>
+        <div class="affiliations">
+          <span><sup>1</sup>National Key Laboratory of Human-Machine Hybrid Augmented Intelligence</span>
+          <span>&middot;</span>
+          <span><sup>2</sup>National Engineering Research Center of Visual Information and Applications</span>
+          <span>&middot;</span>
+          <span><sup>3</sup>IAIR, Xi&rsquo;an Jiaotong University</span>
+          <span>&middot;</span>
+          <span><sup>*</sup>Corresponding Author</span>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://ojs.aaai.org/index.php/AAAI/article/view/28656" target="_blank" rel="noopener">Paper (AAAI OJS)</a>
+          <a class="btn btn-outline" href="https://github.com/chaoyunwang/GSO-Net" target="_blank" rel="noopener">GitHub Code</a>
+          <a class="btn btn-accent" href="https://huggingface.co/spaces/Chao-Yun/GSO-Net" target="_blank" rel="noopener">HF Static Space</a>
+          <a class="btn btn-outline" href="https://huggingface.co/Chao-Yun/GSO-Net" target="_blank" rel="noopener">HF Model Hub</a>
+          <a class="btn btn-outline" href="#studio">Live 3D ONNX Studio</a>
+          <a class="btn btn-outline" href="https://s3.amazonaws.com/pf-user-files-01/u-59356/uploads/2024-01-03/xw13yt0/poster.pdf" target="_blank" rel="noopener">Poster PDF</a>
+          <a class="btn btn-outline" href="https://pan.baidu.com/s/1ix180sdTiRMA4t00s09SXg?pwd=g88h" target="_blank" rel="noopener">Supplementary (pwd: g88h)</a>
+          <button class="btn btn-ghost" type="button" data-copy-target="bibtex-main">Copy BibTeX</button>
+        </div>
+
+        <figure class="teaser-card">
+          <img src="./static/images/GSO-Net.jpg" alt="GSO-Net Unified Pipeline for Developable Surface Optimization, Flattening, and Denoising" class="zoomable" />
+          <figcaption>
+            <strong>Unified Geometric Image Framework:</strong> Exploiting the exact 1-to-1 structural duality between regular <code>64&times;64</code> quadrilateral grids and 3-channel images, one shared <code>ResUNet</code> backbone solves <em>Developable Optimization</em> (green), <em>3D&rarr;2D Surface Flattening</em> (blue, over <code>Flatten-Init</code>), and <em>Surface Denoising</em> (red) via differentiable fixed-kernel geometric constraints.
+          </figcaption>
+        </figure>
+
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <span class="kpi-val">0.013s (2,943&times;)</span>
+            <span class="kpi-lbl">Single-Pass Speedup vs. 38.256s TNO (0.026s Net-CF)</span>
           </div>
-
-          <div class="is-size-5 publication-authors">
-            <span class="author-block">
-              <a href="https://chaoyunwang.github.io/">Chaoyun Wang</a><sup>1</sup>,
-            </span>
-            <span class="author-block">
-              <a href="https://gr.xjtu.edu.cn/en/web/jxin/2">Jingmin Xin</a><sup>1</sup>,
-            </span>
-            <span class="author-block">
-              <a href="https://scholar.google.com/citations?hl=zh-CN&user=iqMe3p8AAAAJ">Nanning Zheng</a><sup>1</sup>,
-            </span>
-            <span class="author-block">
-              <a href="https://caiguijiang.github.io/">Caigui Jiang</a><sup>1</sup><sup>&dagger;</sup>
-            </span>
+          <div class="kpi-box">
+            <span class="kpi-val">&minus;37.24% d<sub>H-a</sub></span>
+            <span class="kpi-lbl">Mean Proximity Error (0.517% Net-CF vs. 0.823% TNO)</span>
           </div>
-
-          <div class=" Conference name">
-            <span class="author-block"><sup>&dagger;</sup>Corresponding Author</span>,
-            <span class="author-block"><sup>1</sup>Xi 'an Jiaotong University</span>
+          <div class="kpi-box">
+            <span class="kpi-val">&minus;25.45% Iso Loss</span>
+            <span class="kpi-lbl">Flattening Net-W (2.46e-4 vs. 3.30e-4 TNO, 282&times; faster)</span>
           </div>
+          <div class="kpi-box">
+            <span class="kpi-val">94.42% Cut</span>
+            <span class="kpi-lbl">Denoising Normal Angle Error (44.64&deg; &rarr; 2.505&deg; at &sigma;=0.010)</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="column has-text-centered">
-            <div class="publication-links">
-              <!-- PDF Link. -->
-              <span class="link-block">
-                <a href="https://ojs.aaai.org/index.php/AAAI/article/view/28656"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                  </span>
-                  <span>Paper</span>
-                </a>
-              </span>
-              <span class="link-block">
-                <a href="https://pan.baidu.com/s/1ix180sdTiRMA4t00s09SXg?pwd=g88h"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                  </span>
-                  <span>Supplementary</span>
-                </a>
-              </span>
-              <!-- Video Link. -->
-              <span class="link-block">
-                <a href="https://s3.amazonaws.com/pf-user-files-01/u-59356/uploads/2024-01-03/im23ydu/AAAI%202024%20GSO-Net_Grid%20Surface%20Optimization%20via%20Learning%20Geometric%20Constraints.mp4"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-youtube"></i>
-                  </span>
-                  <span>Video</span>
-                </a>
-              </span>
-              <!-- Code Link. -->
-              <span class="link-block">
-                <a href="https://github.com/chaoyunwang/GSO-Net"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-github"></i>
-                  </span>
-                  <span>Code</span>
-                  </a>
-              </span>
-               <!-- Poster Link. -->
-              <span class="link-block">
-                <a href="https://s3.amazonaws.com/pf-user-files-01/u-59356/uploads/2024-01-03/xw13yt0/poster.pdf"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="far fa-images"></i>
-                  </span>
-                  <span>Poster</span>
-                </a>
-              </span>
+    <!-- Abstract & Core Contributions -->
+    <section class="section" id="abstract">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">01 / Overview</span>
+          <h2>Abstract &amp; Core Scientific Insights</h2>
+        </div>
+        <div class="abstract-grid">
+          <div class="abstract-body card">
+            <p>
+              In discrete surface processing, we identify an exact structural isomorphism between regular quadrilateral grid surfaces and multi-channel images. Encoding vertex spatial coordinates <code>(X, Y, Z)</code> into geometric image channels eliminates triangulation resampling loss and converts differential surface optimization into end-to-end convolutional learning.
+            </p>
+            <p>
+              Crucially, representing smooth <code>64&times;64</code> meshes requires roughly <strong>1/12,500</strong> coordinate fidelity&mdash;<strong>50&times; stricter</strong> than standard 8-bit image quantization (1/256)&mdash;while remaining invariant under orthogonal transformations. By pairing PointNet-style unit-sphere normalization, residual displacement prediction, constant geometric convolution kernels (Gaussian curvature, isometry, fairness), and a 10,401-surface B&eacute;zier corpus, <strong>GSO-Net</strong> outperforms traditional numerical optimization (TNO) in shape preservation on complex surfaces while accelerating runtime by <strong>three orders of magnitude</strong>.
+            </p>
+          </div>
+          <div class="highlights-col">
+            <div class="highlight-item card">
+              <span class="hi-num">01</span>
+              <h3>Lossless Grid &harr; Image Duality</h3>
+              <p>Bijective mapping between <code>64&times;64</code> quad vertices and FP32 geometric tensors preserves exact connectivity and smooth boundary continuity without hole/remeshing artifacts.</p>
+            </div>
+            <div class="highlight-item card">
+              <span class="hi-num">02</span>
+              <h3>10,401-Surface Curvature Corpus</h3>
+              <p>First large-scale stratified grid surface dataset balanced across Gaussian curvature metrics (K<sub>P</sub>, K<sub>N</sub>, K<sub>A</sub>) and boundary variance &sigma;<sup>2</sup> with TNO baselines.</p>
+            </div>
+            <div class="highlight-item card">
+              <span class="hi-num">03</span>
+              <h3>Self-Supervised Geometric Kernels</h3>
+              <p>Exact discrete Meyer curvature W<sub>gc</sub>, second-order fairness W<sub>fair</sub>, and weighted isometry W<sub>iso</sub> expressed as differentiable CNN stencils + coarse-to-fine Net-CF cascade.</p>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section class="section">
-  <div class="container is-max-desktop">
-    <!-- Abstract. -->
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-
-        <div class="columns is-centered has-text-centered">
-            <img src="./static/images/GSO-Net.jpg"
-                 class="interpolation-image"
-                 alt="Interpolate start reference image."/>
+    <!-- Interactive Synchronized 3D ONNX Studio -->
+    <section class="section section-alt" id="studio">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">02 / Synchronized Dual-Viewport 3D Studio (Client-Side ONNX WASM)</span>
+          <h2>Interactive Input vs. Output 3D Surface Workbench</h2>
+          <p class="section-desc">
+            Inspect all <strong>14 real paper benchmark surfaces</strong> (6 graded-curvature Developable cases, 6 Flattening 3D&rarr;2D cases, and 2 multi-noise Denoising suites), OR <strong>drag the 3D red handles</strong>, adjust deformation sliders, or upload your own <code>.obj</code> / <code>.npy</code> grid to run live in-browser <strong>ONNX WASM inference</strong> (<code>Developable_Net-S/C/F.onnx</code>) with zero backend latency.
+          </p>
         </div>
 
-        <div class="content has-text-justified">
-          <p>
-            In the context of surface representations, we find a natural structural similarity between grid surface and image data.
-            Motivated by this inspiration, we propose a novel approach:
-            encoding grid surfaces as geometric images and using image processing methods to address surface optimization-related problems.
-            As a result, we have created the first dataset for grid surface optimization and
-            devised a learning-based grid surface optimization network specifically tailored to geometric images,
-            addressing the surface optimization problem through a data-driven learning of geometric constraints paradigm.
-            We conduct extensive experiments on developable surface optimization, surface flattening,
-            and surface denoising tasks using the designed network and datasets.
-            The results demonstrate that our proposed method not only addresses the surface optimization problem
-            better than traditional numerical optimization methods, especially for complex surfaces,
-            but also boosts the optimization speed by multiple orders of magnitude.
-            This pioneering study successfully applies deep learning methods to the field of surface optimization
-            and provides a new solution paradigm for similar tasks, which will provide inspiration
-            and guidance for future developments in the field of discrete surface optimization.
-          </p>
+        <div id="gsonet-studio-root" class="studio-shell">
+          <aside class="card studio-panel">
+            <div class="mode-switch-3" role="tablist" aria-label="Optimization Task">
+              <button type="button" class="seg-btn active" data-task-mode="developable">Developable</button>
+              <button type="button" class="seg-btn" data-task-mode="flatten">Flatten 3D&rarr;2D</button>
+              <button type="button" class="seg-btn" data-task-mode="denoise">Denoise</button>
+            </div>
+
+            <div id="studio-status">Initializing synchronized 3D WebGL viewport...</div>
+
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="studio-case-select">Paper Surface Benchmark</label>
+              <select id="studio-case-select"></select>
+            </div>
+
+            <!-- Developable Methods -->
+            <div id="group-methods-dev" class="ctrl-group">
+              <div class="ctrl-label"><span>Method / Network Variant</span></div>
+              <div class="studio-btn-row-3">
+                <button type="button" class="pill-btn" data-dev-method="tno">TNO (C++)</button>
+                <button type="button" class="pill-btn" data-dev-method="net_s">Net-S</button>
+                <button type="button" class="pill-btn" data-dev-method="net_c">Net-C</button>
+              </div>
+              <div class="studio-btn-row-2" style="margin-top:4px;">
+                <button type="button" class="pill-btn active" data-dev-method="net_cf">Net-CF (2-Pass)</button>
+                <button type="button" class="pill-btn" data-dev-method="input">Raw Input</button>
+              </div>
+            </div>
+
+            <!-- Flatten Methods -->
+            <div id="group-methods-flat" class="ctrl-group hidden">
+              <div class="ctrl-label"><span>Flattening Variant</span></div>
+              <div class="studio-btn-row-2">
+                <button type="button" class="pill-btn" data-flat-method="init">Flatten-Init</button>
+                <button type="button" class="pill-btn" data-flat-method="tno">TNO (C++)</button>
+                <button type="button" class="pill-btn" data-flat-method="net">Net (Unweighted)</button>
+                <button type="button" class="pill-btn active" data-flat-method="net_w">Net-W (Curvature)</button>
+              </div>
+            </div>
+
+            <!-- Denoise Controls -->
+            <div id="group-methods-den" class="ctrl-group hidden">
+              <div class="ctrl-label"><span>Noise Magnitude (<span class="no-upper">&sigma;</span>)</span></div>
+              <div class="studio-btn-row-4">
+                <button type="button" class="pill-btn" data-den-noise="0.001">0.001</button>
+                <button type="button" class="pill-btn" data-den-noise="0.005">0.005</button>
+                <button type="button" class="pill-btn active" data-den-noise="0.010">0.010</button>
+                <button type="button" class="pill-btn" data-den-noise="0.015">0.015</button>
+              </div>
+              <div class="ctrl-label" style="margin-top:4px;"><span>Right Target Reference</span></div>
+              <div class="studio-btn-row-2">
+                <button type="button" class="pill-btn active" data-den-right="opt">GSO-Net Denoised</button>
+                <button type="button" class="pill-btn" data-den-right="clean">Clean Ground Truth</button>
+              </div>
+            </div>
+
+            <div class="studio-btn-row-2">
+              <button id="btn-run-live-onnx" type="button" class="pill-btn btn-onnx-cta">Run Live ONNX</button>
+              <button id="btn-gen-bezier" type="button" class="pill-btn btn-bezier-cta">Unseen B&eacute;zier</button>
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>Bend Deformation</span><span id="val-bend">0.00</span></div>
+              <input id="slider-bend" type="range" min="-1" max="1" step="0.02" value="0" />
+              <div class="ctrl-label"><span>Twist Deformation</span><span id="val-twist">0.00</span></div>
+              <input id="slider-twist" type="range" min="-1" max="1" step="0.02" value="0" />
+              <div class="ctrl-label"><span>Gaussian Bump</span><span id="val-bump">0.00</span></div>
+              <input id="slider-bump" type="range" min="-0.8" max="0.8" step="0.02" value="0" />
+              <div class="ctrl-label"><span>Synthetic Noise <span class="no-upper">&sigma;</span></span><span id="val-noise">0.000</span></div>
+              <input id="slider-noise" type="range" min="0" max="0.02" step="0.001" value="0" />
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>Surface Shading</span></div>
+              <div class="studio-btn-row-3">
+                <button type="button" class="pill-btn active" data-shading="heatmap">Curv. / Iso</button>
+                <button type="button" class="pill-btn" data-shading="deviation">Dev. d_H</button>
+                <button type="button" class="pill-btn" data-shading="normals">Normals</button>
+              </div>
+              <div class="studio-btn-row-2">
+                <button type="button" class="pill-btn" data-shading="grid">Quad Grid (64&times;64)</button>
+                <button type="button" class="pill-btn" data-shading="clay">Studio Clay</button>
+              </div>
+            </div>
+
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="studio-file-upload">Custom 64&times;64 Grid (.obj / .npy)</label>
+              <input id="studio-file-upload" type="file" accept=".obj,.npy" class="file-btn" />
+            </div>
+
+            <label class="chk-row"><input id="chk-ghost" type="checkbox" checked /> Show Input Ghost Wireframe on Output</label>
+            <label class="chk-row"><input id="chk-handles" type="checkbox" checked /> Draggable 3D Control Handles (Left)</label>
+
+            <button id="btn-reset-deform" type="button" class="pill-btn">Reset Deformation</button>
+            <div class="studio-btn-row-2">
+              <button id="btn-export-in" type="button" class="pill-btn">Export Input .OBJ</button>
+              <button id="btn-export-out" type="button" class="pill-btn active">Export Output .OBJ</button>
+            </div>
+          </aside>
+
+          <div class="card studio-viewport-card">
+            <div class="studio-toolbar">
+              <div class="studio-toolbar-group">
+                <button type="button" class="pill-btn active" data-view-mode="split">Side-by-Side (Left | Right)</button>
+                <button type="button" class="pill-btn" data-view-mode="single">Single Output Focus</button>
+              </div>
+              <div class="studio-toolbar-group">
+                <button id="btn-auto-rotate" type="button" class="pill-btn">Auto-Rotate</button>
+                <button id="btn-reset-cam" type="button" class="pill-btn">Reset Camera</button>
+              </div>
+            </div>
+
+            <div class="left-ref-bar" id="left-ref-bar" aria-label="Left Viewport Reference Selector">
+              <span class="left-ref-label">LEFT VIEWPORT:</span>
+              <button type="button" class="pill-btn active" data-left-ref="input">Raw Input</button>
+            </div>
+
+            <div id="studio-canvas-wrap">
+              <div id="vp-divider" class="vp-divider" aria-hidden="true"></div>
+              <span id="vp-badge-left" class="vp-badge vp-badge-left">INPUT</span>
+              <span id="vp-badge-right" class="vp-badge vp-badge-right">OUTPUT</span>
+            </div>
+
+            <div id="studio-case-gallery" class="studio-case-gallery" aria-label="Benchmark Case Thumbnails"></div>
+
+            <div class="studio-case-note">
+              <span id="studio-case-desc">Select a paper case or drag the red 3D control handles directly on the left surface.</span>
+              <span>Tip: Scroll to zoom &middot; Left-drag background to orbit &middot; Right-drag to pan</span>
+            </div>
+
+            <div id="studio-legend" class="studio-legend"></div>
+
+            <div class="hud-bar">
+              <div class="hud-item"><span id="hud-l1">Gaussian K_A (In &rarr; Out)</span><strong id="hud-v1">&mdash;</strong></div>
+              <div class="hud-item"><span id="hud-l2">Curvature Cut K_A-r</span><strong id="hud-v2">&mdash;</strong></div>
+              <div class="hud-item"><span id="hud-l3">Proximity d_H</span><strong id="hud-v3">&mdash;</strong></div>
+              <div class="hud-item"><span id="hud-l4">Source / Latency</span><strong id="hud-v4">&mdash;</strong></div>
+            </div>
+
+            <div id="case-scoreboard" class="case-scoreboard"></div>
+          </div>
         </div>
       </div>
-    </div>
-    <!--/ Abstract. -->
+    </section>
 
-    <!-- Paper video. -->
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Video</h2>
-        <div class="publication-video">
-          <iframe src="https://s3.amazonaws.com/pf-user-files-01/u-59356/uploads/2024-01-03/im23ydu/AAAI%202024%20GSO-Net_Grid%20Surface%20Optimization%20via%20Learning%20Geometric%20Constraints.mp4"
-                  frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    <!-- Methodology Deep Dive -->
+    <section class="section" id="method">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">03 / Methodology</span>
+          <h2>From Discrete Grid Surfaces to Self-Supervised Convolutional Constraints</h2>
+          <p class="section-desc">Explore the five core engineering pillars that enable <code>ResUNet</code> to match or surpass C++ numerical solvers in 13&ndash;26 milliseconds.</p>
+        </div>
+
+        <div class="method-shell card">
+          <div class="method-tabs" role="tablist" aria-label="Methodology stages">
+            <button class="tab-btn active" type="button" data-method="pipeline">1. Pipeline &amp; Net-CF</button>
+            <button class="tab-btn" type="button" data-method="duality">2. Grid &harr; Image Duality</button>
+            <button class="tab-btn" type="button" data-method="kernels">3. Fixed-Kernel Losses</button>
+            <button class="tab-btn" type="button" data-method="dataset">4. Dataset &amp; Augmentation</button>
+            <button class="tab-btn" type="button" data-method="training">5. Curriculum &amp; Pareto</button>
+          </div>
+
+          <div class="method-view">
+            <div class="method-img-wrap">
+              <img id="method-img" src="./static/images/GSO-Net.jpg" alt="GSO-Net pipeline figure" class="zoomable" />
+            </div>
+            <div class="method-caption">
+              <h3 id="method-title">Unified Residual Geometric Image Pipeline &amp; Coarse-to-Fine Refinement</h3>
+              <p id="method-desc">
+                All three tasks share one ResUNet backbone operating on (64, 64, 3) normalized grid coordinates. For Developable &amp; Denoise, GSO-Net predicts vertex displacements directly added to the normalized input; complex high-curvature patches invoke a second fine network (Net-F). For Flattening, the output branch predicts 2D residuals over a Flatten-Init plane matching average sample edge lengths.
+              </p>
+              <div class="training-summary" id="method-summary">
+                Backbone: ResUNet / ResUNet_flat (nc=[16,32,64,128], 4 IMDB stages per level, 2.82M params) + Tanh[-1,1] output scaling to stabilize vertex updates.
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-    <!--/ Paper video. -->
-  </div>
-</section>
+    </section>
 
-
-<section class="section">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered">
-      <!-- Visual Effects. -->
-      <div class="columns">
-        <div class="column is-2-quarters">
-          <h2 class="title is-3">Motivation</h2>
-          <img src="./static/images/grid-image.png" alt="Interpolate start reference image."/>
+    <!-- Deep Quantitative Analysis -->
+    <section class="section section-alt" id="analysis">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">04 / Quantitative &amp; Statistical Analysis</span>
+          <h2>Paper Benchmarks Across Complexity, Isometry, Noise &amp; Model Scale</h2>
+          <p class="section-desc">All numbers reproduced directly from AAAI 2024 Camera-Ready Tables 1&ndash;3 and Supplementary statistical sweeps over the 2,081-surface test split.</p>
         </div>
-<!--      <div class="column is-1-quarter" style="display: flex; align-items: flex-end;">-->
-        <div class="column is-1-quarter" style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
-        <p>
-        We observe a natural similarity in the data structure between the grid surface and the image.
-          Consequently, we approach the optimization problem of the grid surface as a task in image processing, addressing it through a learning-based solution.
-        </p>
+
+        <div class="analysis-shell card">
+          <div class="analysis-tabs" role="tablist" aria-label="Quantitative analysis tabs">
+            <button class="tab-btn active" type="button" data-analysis-tab="dev">Table 1: Developable &amp; Complexity Curve</button>
+            <button class="tab-btn" type="button" data-analysis-tab="flat">Table 2: Flattening &amp; Linear Law</button>
+            <button class="tab-btn" type="button" data-analysis-tab="den">Table 3: Denoising Noise Sweep</button>
+            <button class="tab-btn" type="button" data-analysis-tab="stats">Dataset Distribution &amp; Data Aug.</button>
+          </div>
+
+          <!-- Tab 1: Developable -->
+          <div class="analysis-grid" data-analysis-pane="dev">
+            <div>
+              <h3 style="margin-top:0;">Table 1: Developable Surface Optimization (2,081 Test Meshes)</h3>
+              <div class="table-scroll">
+                <table class="metrics-table">
+                  <thead>
+                    <tr>
+                      <th>Method</th>
+                      <th>loss<sub>gc</sub> &darr;</th>
+                      <th>K<sub>A-r-a</sub> &uarr;</th>
+                      <th>d<sub>H-a</sub> &darr;</th>
+                      <th>Runtime &darr;</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>TNO (Numerical C++)</td><td>0.0283</td><td><strong>0.8888</strong></td><td>0.823%</td><td>38.256 s</td></tr>
+                    <tr class="row-ours"><td><strong>Net-S (Ours, Single)</strong></td><td><strong>0.0273</strong></td><td>0.8776</td><td>0.608%</td><td><strong>0.013 s</strong></td></tr>
+                    <tr><td>Net-C (Ours, Coarse)</td><td>0.0417</td><td>0.8300</td><td><strong>0.414%</strong></td><td><strong>0.013 s</strong></td></tr>
+                    <tr class="row-ours"><td><strong>Net-CF (Ours, Coarse+Fine)</strong></td><td>0.0291</td><td>0.8768</td><td>0.517%</td><td>0.026 s</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <ul class="analysis-insights">
+                <li><strong>2,943&times; / 1,471&times; Acceleration:</strong> GPU/CNN execution cuts runtime from 38.256s per surface down to 13ms (Net-S/Net-C) and 26ms (Net-CF).</li>
+                <li><strong>Coarse-to-Fine Payoff (Net-S vs. Net-CF):</strong> Cascading Net-C &rarr; Net-F achieves comparable curvature reduction to Net-S (<code>0.8768</code> vs. <code>0.8776</code>) while cutting deformation error <code>d<sub>H-a</sub></code> from <code>0.608%</code> down to <code>0.517%</code> (&minus;37.24% vs. TNO).</li>
+                <li><strong>Complexity Advantage (Right Curve):</strong> While TNO slightly leads on nearly flat inputs (low K<sub>A</sub>), as input curvature K<sub>A</sub>(M) rises toward 0.8, TNO&rsquo;s <code>d<sub>H-a</sub></code> degrades sharply above 1.3% whereas Net-C / Net-CF stay flat (~0.5%&ndash;0.75%).</li>
+              </ul>
+            </div>
+            <div class="analysis-fig-wrap">
+              <img src="./static/images/kag-dh.png" alt="Optimization rate K_A-r-a and Hausdorff deviation d_H-a vs surface complexity K_A(M)" class="zoomable" />
+              <p class="sub-cap"><strong>Paper Fig. 6:</strong> As surface complexity <em>K<sub>A</sub>(M)</em> increases along X, the Hausdorff distance advantage of Net-CF/Net-S over TNO widens substantially.</p>
+            </div>
+          </div>
+
+          <!-- Tab 2: Flattening -->
+          <div class="analysis-grid hidden" data-analysis-pane="flat">
+            <div>
+              <h3 style="margin-top:0;">Table 2: Surface Flattening Evaluation</h3>
+              <div class="table-scroll">
+                <table class="metrics-table">
+                  <thead>
+                    <tr>
+                      <th>Method</th>
+                      <th>loss<sub>iso-cell</sub> &darr;</th>
+                      <th>Loss Cut vs. Init</th>
+                      <th>Runtime &darr;</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Flatten-Init (Baseline)</td><td>6.21 &times; 10<sup>-3</sup></td><td>&mdash;</td><td><strong>0.002 s</strong></td></tr>
+                    <tr><td>TNO (Numerical C++)</td><td>3.30 &times; 10<sup>-4</sup></td><td>94.69%</td><td>4.235 s</td></tr>
+                    <tr class="row-ours"><td><strong>Net (Ours, Unweighted)</strong></td><td>2.94 &times; 10<sup>-4</sup></td><td>95.27%</td><td>0.015 s</td></tr>
+                    <tr class="row-ours"><td><strong>Net-W (Ours, Curvature-Weighted)</strong></td><td><strong>2.46 &times; 10<sup>-4</sup></strong></td><td><strong>96.04%</strong></td><td>0.015 s</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <ul class="analysis-insights">
+                <li><strong>Empirical Linear Law Discovery (Right Plot):</strong> Plotting <code>loss<sub>iso-cell</sub></code> vs. intrinsic Gaussian curvature <em>K<sub>A</sub>(M)</em> reveals a striking linear correlation across all methods&mdash;quantifying the geometric obstruction of isometric unfolding.</li>
+                <li><strong>Spatial Priority via <code>w<sub>iso</sub> = 1 &minus; norm(|k<sub>G</sub>|)</code>:</strong> Unweighted <code>Net</code> focuses energy on high-curvature un-flattenable pockets and slightly trails TNO on flat regions. Adding dynamic inverse-curvature weight <code>Net-W</code> lowers distortion by 16.32% over <code>Net</code> and 25.45% over TNO, at <strong>282&times; faster runtime</strong>.</li>
+              </ul>
+            </div>
+            <div class="analysis-fig-wrap">
+              <img src="./static/images/kagm-loss_iso.png" alt="Linear relationship between Gaussian curvature K_A(M) and isometric distortion loss_iso-cell" class="zoomable" />
+              <p class="sub-cap"><strong>Supp. Fig. 3:</strong> Linear correlation between input Gaussian curvature <em>K<sub>A</sub>(M)</em> and 2D isometric distortion across Init, TNO, Net, and Net-W.</p>
+            </div>
+          </div>
+
+          <!-- Tab 3: Denoising -->
+          <div class="analysis-grid hidden" data-analysis-pane="den">
+            <div>
+              <h3 style="margin-top:0;">Table 3: Surface Denoising Across Noise Scales (&sigma; &le; 1/64 Grid Spacing)</h3>
+              <div class="table-scroll">
+                <table class="metrics-table">
+                  <thead>
+                    <tr>
+                      <th>Gaussian Noise &sigma;</th>
+                      <th>&theta;<sub>noisy-a</sub> (Input)</th>
+                      <th>&theta;<sub>opt-a</sub> (Ours) &darr;</th>
+                      <th>Reduction &theta;<sub>opt-r-a</sub> &uarr;</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>&sigma; = 0.001</td><td>4.02&deg;</td><td><strong>0.633&deg;</strong></td><td>83.84%</td></tr>
+                    <tr><td>&sigma; = 0.005</td><td>21.36&deg;</td><td><strong>1.502&deg;</strong></td><td>92.85%</td></tr>
+                    <tr class="row-ours"><td><strong>&sigma; = 0.010</strong></td><td>44.64&deg;</td><td><strong>2.505&deg;</strong></td><td><strong>94.42%</strong></td></tr>
+                    <tr class="row-ours"><td><strong>&sigma; = 0.015</strong></td><td>61.59&deg;</td><td><strong>3.544&deg;</strong></td><td><strong>94.30%</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <ul class="analysis-insights">
+                <li><strong>No Breakdown Near Grid Resolution:</strong> Because a 64&times;64 unit patch has inter-vertex spacing ~<code>1/64 = 0.0156</code>, &sigma;=0.015 induces massive <code>61.59&deg;</code> face normal corruption. Yet GSO-Net still cuts normal error by <strong>94.30%</strong> down to <code>3.544&deg;</code> without over-smoothing sharp global silhouette edges.</li>
+                <li><strong>Self-Supervised Fairness Regularization:</strong> Initialized from <code>pretrained_auto_en-de.pth</code> and regularized with <code>W<sub>fair</sub></code> collinearity stencils, requiring zero ground-truth clean labels at deployment.</li>
+              </ul>
+            </div>
+            <div class="analysis-fig-wrap">
+              <img src="./static/images/gauss.jpg" alt="Discrete 6-triangle Gaussian curvature stencil on regular grid geometric images" class="zoomable" />
+              <p class="sub-cap"><strong>Paper Fig. 3:</strong> Exact discrete 6-triangle neighborhood over the regular 2D grid tensor used to differentiate Gaussian curvature and collinearity fairness.</p>
+            </div>
+          </div>
+
+          <!-- Tab 4: Dataset & Augmentation -->
+          <div class="analysis-grid hidden" data-analysis-pane="stats">
+            <div>
+              <h3 style="margin-top:0;">10,401-Surface Curvature Distribution &amp; Geometric Augmentation</h3>
+              <ul class="analysis-insights" style="margin-top:0;">
+                <li><strong>Curvature-Stratified Generation:</strong> Using Aumann&rsquo;s 3D B&eacute;zier patches with sub-domain sampling and rejection screening across positive curvature <em>K<sub>P</sub></em>, negative curvature <em>K<sub>N</sub></em>, absolute curvature <em>K<sub>A</sub></em>, and boundary variance <em>&sigma;<sup>2</sup></em> ensures uniform coverage from gentle sheets to steep hyperbolic saddles.</li>
+                <li><strong>Orthogonal vs. Arbitrary Affine Augmentation:</strong> Unlike RGB natural images where pixel permutations or extreme shears leave semantics valid, spatial vertex coordinates require rigid <code>SO(3)</code> rotations and subtle affine transforms so ground surface smoothness holds (verified visually in Supplementary Fig. 2).</li>
+                <li><strong>Two-Stage Stability:</strong> Stage 1 locks weights onto identity manifold mapping before Stage 2 decays <code>w<sub>in</sub> = exp(&minus;&sigma;&middot;epoch/E)</code> with gradient clipping to eliminate curvature gradient explosions.</li>
+              </ul>
+            </div>
+            <div class="analysis-fig-wrap" style="display:grid; gap:12px;">
+              <img src="./static/images/histogram_surface_crop.png" alt="Dataset statistical histograms across K_P, K_N, K_A and sigma^2" class="zoomable" />
+              <img src="./static/images/dataaug.png" alt="Geometric image data augmentation comparison: Raw vs Orthogonal vs Subtle Affine vs Random Affine" class="zoomable" />
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <!-- Qualitative Visual Gallery & Media -->
+    <section class="section" id="results">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">05 / Qualitative Comparisons &amp; Presentation Media</span>
+          <h2>Full-Resolution Benchmark Heatmaps, AAAI Poster &amp; Video</h2>
+          <p class="section-desc">Click any high-resolution figure below to zoom in and inspect vertex deviation and isometry heatmaps directly.</p>
+        </div>
+
+        <div class="subgallery card">
+          <div class="subgallery-tabs" role="tablist" aria-label="Qualitative figure gallery">
+            <button class="tab-btn active" type="button" data-gfig="dev_fig7">Developable Heatmaps (Fig. 7)</button>
+            <button class="tab-btn" type="button" data-gfig="flat_fig8">Flattening Heatmaps (Fig. 8)</button>
+            <button class="tab-btn" type="button" data-gfig="den_fig9">Denoising Sweep (Fig. 9)</button>
+            <button class="tab-btn" type="button" data-gfig="supp_dev">Supp. Developable (Fig. 5)</button>
+            <button class="tab-btn" type="button" data-gfig="supp_flat">Supp. Flattening (Fig. 6)</button>
+            <button class="tab-btn" type="button" data-gfig="supp_den">Supp. Denoising (Fig. 7)</button>
+          </div>
+          <div class="subgallery-body">
+            <img id="gfig-img" src="./static/images/multi-develop_few_full-heatmap.jpg" alt="Paper comparison figure" class="zoomable" />
+            <p id="gfig-cap" class="sub-cap">Paper Fig. 7 &mdash; Developable Surface Optimization across complexity levels: (a) Raw input, (b) TNO, (c) Net-S, (d) Net-C, (e) Net-CF. Lighter heatmap shading on Net-CF indicates dramatically lower shape deviation d_H compared with TNO.</p>
+          </div>
+        </div>
+
+        <div class="media-grid">
+          <div class="card media-card">
+            <h3>AAAI 2024 Conference Presentation Video</h3>
+            <video controls playsinline preload="none" poster="./static/images/GSO-Net.jpg">
+              <source src="https://s3.amazonaws.com/pf-user-files-01/u-59356/uploads/2024-01-03/im23ydu/AAAI%202024%20GSO-Net_Grid%20Surface%20Optimization%20via%20Learning%20Geometric%20Constraints.mp4" type="video/mp4" />
+              Your browser does not support HTML5 video.
+            </video>
+            <p>Narrated conference talk covering motivation, geometric image precision constraints, constant kernel losses, and speedups across all three tasks.</p>
+          </div>
+          <div class="card media-card">
+            <h3>Official AAAI 2024 Conference Poster</h3>
+            <img src="./static/images/poster_preview.jpg" alt="AAAI 2024 Poster Preview" class="zoomable" />
+            <p>High-resolution poster summary (<a href="https://s3.amazonaws.com/pf-user-files-01/u-59356/uploads/2024-01-03/xw13yt0/poster.pdf" target="_blank" rel="noopener">Open full PDF</a>).</p>
+          </div>
+        </div>
       </div>
-    </div>
-    <!--/ Matting. -->
+    </section>
 
-    <!-- Animation. -->
-    <div class="columns is-centered">
-      <div class="column is-full-width">
-        <h2 class="title is-3">Dataset</h2>
-        <div class="content has-text-justified">
-          <p>
-            We construct Bessel surfaces of various shapes
-            by using different number and arrangement of 3D control points and different degrees of Bessel curves,
-            and define different surface features to ensure the rich diversity of surface dataset. Here are some examples of surfaces in the dataset:
-          </p>
-          <img src="./static/images/dataset-sample.jpg" alt="Interpolate start reference image."/>
-        </div>
-           </div>
-    </div>
-
-    <div class="columns is-centered">
-      <div class="column is-full-width">
-        <h2 class="title is-3">Loss function</h2>
-        <div class="content has-text-justified">
-          <p>
-            The expected geometric properties of the surface are transformed into the loss function.
-            We found that deep learning methods allow us to use more straightforward and complex loss functions than traditional numerical optimization methods,
-            for example, we can directly use Gaussian curvature as the loss.
-            While constant convolution kernels are employed to calculate the edges formed by vertices.
-
-          </p>
-          <img src="./static/images/gauss.jpg" alt="Interpolate start reference image."/>
-          <img src="./static/images/kernel.jpg" alt="Interpolate start reference image."/>
-        </div>
-           </div>
-    </div>
-
-    <div class="columns is-centered">
-  <div class="column is-full-width">
-    <h2 class="title is-3">Result</h2>
-        <!-- Re-rendering. -->
-        <h3 class="title is-4">Developable Surface Optimization</h3>
-        <div class="content has-text-justified">
-          <p>
-            In the task of developable surface optimization, where (a) is the input model,
-            b is the optimization result of the traditional algorithm,
-            and (c)(d)(e) is the optimization result of the method adopted in this paper.
-            Under the condition of developability, the model corresponding to the method
-            proposed in this paper has smaller deformation and the corresponding heat map color is lighter.
-          </p>
-          <img src="./static/images/multi-develop_few_single-heatmap.jpg" alt="Interpolate start reference image."/>
+    <!-- Model Zoo & Reproducible CLI -->
+    <section class="section section-alt" id="models">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">06 / Open-Source Release &amp; Cloud Ecosystem</span>
+          <h2>10-Model Zoo (PyTorch + Browser ONNX) &amp; Reproducible CLI</h2>
+          <p class="section-desc">Hosted on Hugging Face Hub (<code>Chao-Yun/GSO-Net</code>) and runnable natively inside the browser via opset-14 ONNX WASM.</p>
         </div>
 
-        <h3 class="title is-4">Surface Flatten</h3>
-        <div class="content has-text-justified">
-          <p>
-            In the task of surface flattening,
-            where (a) is the input model, (b) is the initialization result, (c) is the traditional method of comparison,
-            and (d) and (e) are the methods proposed in this paper. As can be seen from the figure,
-            the lighter color of the heatmap of the method proposed in this paper means less error.
-          </p>
-          <img src="./static/images/multi-unfold_few_single-heatmap.jpg" alt="Interpolate start reference image."/>
+        <div class="zoo-shell card" style="margin-bottom:22px;">
+          <div class="zoo-filters" role="tablist" aria-label="Filter model zoo">
+            <button type="button" class="tab-btn active" data-zoo-filter="all">All 10 Checkpoints</button>
+            <button type="button" class="tab-btn" data-zoo-filter="developable">Developable (3)</button>
+            <button type="button" class="tab-btn" data-zoo-filter="flatten">Flattening (2)</button>
+            <button type="button" class="tab-btn" data-zoo-filter="denoise">Denoising (4)</button>
+            <button type="button" class="tab-btn" data-zoo-filter="pretrain">Pretrain (1)</button>
+          </div>
+
+          <div class="table-scroll">
+            <table class="zoo-table">
+              <thead>
+                <tr>
+                  <th>Model / Stage</th>
+                  <th>Task</th>
+                  <th>Architecture</th>
+                  <th>Params</th>
+                  <th>Browser ONNX Status</th>
+                  <th>Interactive Action</th>
+                </tr>
+              </thead>
+              <tbody id="zoo-tbody">
+                <tr data-zoo-task="developable">
+                  <td><code>Developable_Net-CF</code> (Cascade)</td>
+                  <td>Developable</td>
+                  <td><code>ResUNet &rarr; ResUNet</code></td>
+                  <td>2.82M &times; 2</td>
+                  <td><span class="status-badge status-live">ONNX WASM Live</span></td>
+                  <td><button type="button" class="pill-btn" data-jump-studio="developable" data-jump-method="net_cf">Try in Studio</button></td>
+                </tr>
+                <tr data-zoo-task="developable">
+                  <td><code>Developable_Net-C</code></td>
+                  <td>Developable (Stage 1)</td>
+                  <td><code>ResUNet (3&rarr;3 ch)</code></td>
+                  <td>2,820,832</td>
+                  <td><span class="status-badge status-live">ONNX WASM Live</span></td>
+                  <td><button type="button" class="pill-btn" data-jump-studio="developable" data-jump-method="net_c">Try in Studio</button></td>
+                </tr>
+                <tr data-zoo-task="developable">
+                  <td><code>Developable_Net-F</code></td>
+                  <td>Developable (Stage 2)</td>
+                  <td><code>ResUNet (3&rarr;3 ch)</code></td>
+                  <td>2,820,832</td>
+                  <td><span class="status-badge status-live">ONNX WASM Live</span></td>
+                  <td><button type="button" class="pill-btn" data-jump-studio="developable" data-jump-method="net_cf">Cascade in Studio</button></td>
+                </tr>
+                <tr data-zoo-task="developable">
+                  <td><code>Developable_Net-S</code></td>
+                  <td>Developable (Single)</td>
+                  <td><code>ResUNet (3&rarr;3 ch)</code></td>
+                  <td>2,820,832</td>
+                  <td><span class="status-badge status-live">ONNX WASM Live</span></td>
+                  <td><button type="button" class="pill-btn" data-jump-studio="developable" data-jump-method="net_s">Try in Studio</button></td>
+                </tr>
+                <tr data-zoo-task="flatten">
+                  <td><code>Flatten_Net-W</code></td>
+                  <td>Surface Flattening</td>
+                  <td><code>ResUNet_flat (3&rarr;2 ch)</code></td>
+                  <td>2,820,688</td>
+                  <td><span class="status-badge status-hub">Precomputed 3D + Export CLI</span></td>
+                  <td><button type="button" class="pill-btn" data-jump-studio="flatten" data-jump-method="net_w">View 3D&rarr;2D Case</button></td>
+                </tr>
+                <tr data-zoo-task="flatten">
+                  <td><code>Flatten_Net</code></td>
+                  <td>Surface Flattening</td>
+                  <td><code>ResUNet_flat (3&rarr;2 ch)</code></td>
+                  <td>2,820,688</td>
+                  <td><span class="status-badge status-hub">Precomputed 3D + Export CLI</span></td>
+                  <td><button type="button" class="pill-btn" data-jump-studio="flatten" data-jump-method="net">View 3D&rarr;2D Case</button></td>
+                </tr>
+                <tr data-zoo-task="denoise">
+                  <td><code>Denoise_0.001</code> .. <code>Denoise_0.015</code> (4 models)</td>
+                  <td>Surface Denoising</td>
+                  <td><code>ResUNet (3&rarr;3 ch)</code></td>
+                  <td>2,820,832</td>
+                  <td><span class="status-badge status-hub">Precomputed 3D + Export CLI</span></td>
+                  <td><button type="button" class="pill-btn" data-jump-studio="denoise" data-jump-sigma="0.010">Inspect Suites</button></td>
+                </tr>
+                <tr data-zoo-task="pretrain">
+                  <td><code>pretrained_auto_en-de</code></td>
+                  <td>Stage-1 Identity Pretrain</td>
+                  <td><code>ResUNet (3&rarr;3 ch)</code></td>
+                  <td>2,820,832</td>
+                  <td><span class="status-badge status-live">ONNX WASM Live</span></td>
+                  <td><button type="button" class="pill-btn" data-jump-studio="denoise" data-jump-sigma="0.010">Try Proxy Denoise</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
-        <h3 class="title is-4">Surface Denoise</h3>
-        <div class="content has-text-justified">
-          <p>
-            In the surface denoising task, where (a) is a fairing surface,
-            (a) is the noise surface obtained by adding noise of different intensity to (A),
-            and (B) is the result of denoising (a) by using the method proposed in this paper.
-            It can be seen that our method can filter noise of different intensity well.
-          </p>
-          <img src="./static/images/multi-denosie_few_single.jpg" alt="Interpolate start reference image."/>
+        <div class="code-shell card">
+          <div class="code-tabs">
+            <button class="tab-btn active" type="button" data-code="setup">1. Setup</button>
+            <button class="tab-btn" type="button" data-code="infer">2. Inference (Net-S / Net-CF)</button>
+            <button class="tab-btn" type="button" data-code="onnx">3. Export Browser ONNX</button>
+            <button class="tab-btn" type="button" data-code="train">4. Train Curriculum</button>
+            <button class="tab-btn" type="button" data-code="eval">5. Evaluate Metrics</button>
+          </div>
+          <div class="code-box">
+            <button class="copy-code-btn" type="button" id="copy-code-btn">Copy</button>
+            <pre><code id="code-snippet">git clone https://github.com/chaoyunwang/GSO-Net.git
+cd GSO-Net
+conda create -n gsonet python=3.10 -y && conda activate gsonet
+pip install torch numpy scipy pywavefront onnx onnxruntime</code></pre>
+          </div>
         </div>
 
-
-        <!--/ Re-rendering. -->
+        <div class="assets-hub">
+          <div class="assets-grid">
+            <div class="asset-card card">
+              <h4>GitHub Source Code</h4>
+              <p>Complete PyTorch training, inference, geometric kernel losses, and evaluation scripts.</p>
+              <a class="asset-link" href="https://github.com/chaoyunwang/GSO-Net" target="_blank" rel="noopener">github.com/chaoyunwang/GSO-Net &rarr;</a>
+            </div>
+            <div class="asset-card card">
+              <h4>Hugging Face Model &amp; Space</h4>
+              <p>Unified cloud Model Hub (<code>.pth</code> + <code>.onnx</code>) and serverless Static Web Studio.</p>
+              <a class="asset-link" href="https://huggingface.co/spaces/Chao-Yun/GSO-Net" target="_blank" rel="noopener">Chao-Yun/GSO-Net &rarr;</a>
+            </div>
+            <div class="asset-card card">
+              <h4>10,401-Surface Dataset (1 GB)</h4>
+              <p>Curvature-balanced <code>.npy</code> grid surfaces (8,320 train / 2,081 test) + TNO baselines.</p>
+              <a class="asset-link" href="https://pan.baidu.com/s/1OOdm67qXSby_satm2XFA4w?pwd=c94n" target="_blank" rel="noopener">Baidu Pan (pwd: c94n) &rarr;</a>
+            </div>
+            <div class="asset-card card">
+              <h4>All 9 Pretrained Weights</h4>
+              <p>Original full checkpoint archive for Developable, Flatten, and Denoising tasks.</p>
+              <a class="asset-link" href="https://pan.baidu.com/s/1HHdra4dXLSlORJ_pufKWKA?pwd=lpx4" target="_blank" rel="noopener">Baidu Pan (pwd: lpx4) &rarr;</a>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-    <!--/ Animation. -->
+    </section>
 
-  </div>
-</section>
-
-
-<section class="section" id="BibTeX">
-  <div class="container is-max-desktop content">
-    <h2 class="title">BibTeX</h2>
-    <pre><code>@inproceedings{wang2024gso,
+    <!-- BibTeX -->
+    <section class="section" id="citation">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">07 / Citation &amp; Acknowledgments</span>
+          <h2>BibTeX</h2>
+        </div>
+        <div class="bib-card card">
+          <button class="copy-code-btn" type="button" data-copy-target="bibtex-main">Copy BibTeX</button>
+          <pre><code id="bibtex-main">@inproceedings{wang2024gso,
   title={GSO-Net: Grid Surface Optimization via Learning Geometric Constraints},
   author={Wang, Chaoyun and Xin, Jingmin and Zheng, Nanning and Jiang, Caigui},
   booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
   volume={38},
   number={8},
   pages={8163--8171},
-  year={2024}
+  year={2024},
+  doi={10.1609/aaai.v38i8.28656}
 }</code></pre>
-  </div>
-</section>
-
-<footer class="footer">
-  <div class="container">
-    <div class="columns is-centered">
-        <div class="content">
-          <p>
-            Thanks to <a href="https://github.com/nerfies/nerfies.github.io">nerfies</a> for the website template.
-          </p>
         </div>
+        <p class="sub-cap" style="margin-top:14px;">
+          Supported by the National Key R&amp;D Program of China (2022YFB2502903), NSFC (62088102), and Xi&rsquo;an Jiaotong University Basic Research Fund (xzy022023109).
+        </p>
       </div>
-    </div>
-</footer>
+    </section>
+  </main>
 
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>GSO-Net &middot; AAAI 2024 &middot; <a href="https://github.com/chaoyunwang/GSO-Net" target="_blank" rel="noopener">GitHub</a> &middot; <a href="https://huggingface.co/spaces/Chao-Yun/GSO-Net" target="_blank" rel="noopener">HF Live Space</a> &middot; <a href="https://huggingface.co/Chao-Yun/GSO-Net" target="_blank" rel="noopener">HF Models</a></span>
+      <span id="copy-toast" class="copy-toast" role="status" aria-live="polite"></span>
+    </div>
+  </footer>
+
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure preview">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close preview">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script src="./static/js/app.js"></script>
+  <script type="module" src="./static/js/studio.js"></script>
 </body>
 </html>
