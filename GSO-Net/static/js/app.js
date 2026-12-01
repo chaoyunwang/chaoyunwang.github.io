@@ -35,8 +35,8 @@
     pipeline: {
       img: "./static/images/GSO-Net.jpg",
       title: "Unified Residual Geometric Image Pipeline & Coarse-to-Fine Refinement",
-      desc: "All three tasks share one ResUNet backbone operating on (64, 64, 3) normalized grid coordinates. For Developable & Denoise, GSO-Net predicts vertex displacements directly added to the normalized input; complex high-curvature patches invoke a second fine network (Net-F). For Flattening, the output branch predicts 2D residuals over a Flatten-Init plane matching average sample edge lengths.",
-      summary: "Backbone: ResUNet / ResUNet_flat (nc=[16,32,64,128], 4 IMDB stages per level, 2.82M params) + Tanh[-1,1] output scaling to stabilize vertex updates.",
+      desc: "All three tasks share one ResUNet backbone operating on (64, 64, 3) normalized grid coordinates. For Flattening (blue), the output branch predicts 2D offsets added to a uniform Flatten-Init plane. For Developable Optimization (yellow) and Denoising (green), the network outputs a residual displacement added to the input grid, with an optional second fine pass (Net-F) for high-curvature surfaces.",
+      summary: "Released architecture (new_model.py): ResUNet / ResUNet_flat with 4-level skip connections (nc=[16,32,64,128], 4 IMDB blocks per level, 2.82M parameters).",
     },
     duality: {
       img: "./static/images/grid-image.png",
@@ -46,9 +46,9 @@
     },
     kernels: {
       img: "./static/images/kernel.jpg",
-      title: "Fixed-Kernel Curvature, Isometry & Fairness Geometric Losses",
-      desc: "Instead of supervising solely with L1/L2 regression labels, GSO-Net translates differential geometry constraints into differentiable constant 3×3 convolutional stencils: W_gc computes 6 adjacent radial edge vectors for exact discrete Meyer Gaussian curvature loss_gc, W_fair penalizes second-order collinear bending, and W_iso (plus curvature-adaptive w_iso = 1 - norm(|k_G|)) drives isometric 2D unfolding.",
-      summary: "Self-supervised geometry objectives allow Net-CF and Net-W to generalize beyond any fixed teacher and surpass TNO on high-curvature meshes.",
+      title: "Constant Convolution Kernels for Gaussian Curvature, Fairness & Isometry",
+      desc: "GSO-Net expresses discrete differential geometry priors as fixed constant kernels: six 3×3 kernels W_gc1..W_gc6 extract radial edge vectors to compute discrete Meyer Gaussian curvature loss_gc, a 3×3 Laplacian kernel W_fair enforces collinearity smoothness, and two 2×2 diagonal kernels W_iso1, W_iso2 measure quad diagonal isometry (with curvature weight w_iso = 1 - norm(|k_G|) for Net-W).",
+      summary: "Self-supervised geometry objectives allow Net-CF and Net-W to generalize without ground-truth labels and beat TNO on high-curvature meshes.",
     },
     dataset: {
       img: "./static/images/dataset-sample.jpg",

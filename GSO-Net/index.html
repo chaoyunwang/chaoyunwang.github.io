@@ -81,9 +81,9 @@
         </div>
 
         <figure class="teaser-card">
-          <img src="./static/images/GSO-Net.jpg" alt="GSO-Net Unified Pipeline for Developable Surface Optimization, Flattening, and Denoising" class="zoomable" />
+          <img src="./static/images/GSO-Net.jpg" alt="GSO-Net Unified Pipeline for Surface Flattening, Developable Surface Optimization, and Surface Denoising" class="zoomable" />
           <figcaption>
-            <strong>Unified Geometric Image Framework:</strong> Exploiting the exact 1-to-1 structural duality between regular <code>64&times;64</code> quadrilateral grids and 3-channel images, one shared <code>ResUNet</code> backbone solves <em>Developable Optimization</em> (green), <em>3D&rarr;2D Surface Flattening</em> (blue, over <code>Flatten-Init</code>), and <em>Surface Denoising</em> (red) via differentiable fixed-kernel geometric constraints.
+            <strong>Unified Geometric Image Framework:</strong> Exploiting the exact 1-to-1 structural duality between regular <code>64&times;64</code> quadrilateral grids and 3-channel images, one shared <code>ResUNet</code> backbone solves <em>Surface Flattening</em> (blue, predicting 2D offsets over <code>Flatten-Init</code>), <em>Developable Optimization</em> (yellow, with optional coarse-to-fine refinement), and <em>Surface Denoising</em> (green) via differentiable constant geometric convolution constraints.
           </figcaption>
         </figure>
 
@@ -145,158 +145,99 @@
       </div>
     </section>
 
-    <!-- Interactive Synchronized 3D ONNX Studio -->
+    <!-- Clean Paper-Faithful 3D Input -> Model Output Showcase -->
     <section class="section section-alt" id="studio">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker">02 / Synchronized Dual-Viewport 3D Studio (Client-Side ONNX WASM)</span>
-          <h2>Interactive Input vs. Output 3D Surface Workbench</h2>
+          <span class="section-kicker">02 / 3D Input &rarr; Model Output Showcase</span>
+          <h2>Interactive 3D Inspection of Paper Benchmark Results</h2>
           <p class="section-desc">
-            Inspect all <strong>14 real paper benchmark surfaces</strong> (6 graded-curvature Developable cases, 6 Flattening 3D&rarr;2D cases, and 2 multi-noise Denoising suites), OR <strong>drag the 3D red handles</strong>, adjust deformation sliders, or upload your own <code>.obj</code> / <code>.npy</code> grid to run live in-browser <strong>ONNX WASM inference</strong> (<code>Developable_Net-S/C/F.onnx</code>) with zero backend latency.
+            Inspect authentic AAAI 2024 3D inputs alongside model outputs across <strong>Developable Optimization</strong> (6 curvature levels), <strong>Surface Flattening (3D&rarr;2D)</strong> (6 cases), and <strong>Surface Denoising</strong> (4 noise scales), or optionally upload a <code>64&times;64</code> <code>.obj</code> / <code>.npy</code> grid to run in-browser ONNX inference.
           </p>
         </div>
 
-        <div id="gsonet-studio-root" class="studio-shell">
-          <aside class="card studio-panel">
-            <div class="mode-switch-3" role="tablist" aria-label="Optimization Task">
-              <button type="button" class="seg-btn active" data-task-mode="developable">Developable</button>
-              <button type="button" class="seg-btn" data-task-mode="flatten">Flatten 3D&rarr;2D</button>
-              <button type="button" class="seg-btn" data-task-mode="denoise">Denoise</button>
+        <div id="gsonet-studio-root" class="card showcase-card">
+          <div class="showcase-head">
+            <div class="showcase-task-tabs" role="tablist" aria-label="Optimization Task">
+              <button type="button" class="tab-btn active" data-task-mode="developable">1. Developable Optimization</button>
+              <button type="button" class="tab-btn" data-task-mode="flatten">2. Surface Flattening (3D &rarr; 2D)</button>
+              <button type="button" class="tab-btn" data-task-mode="denoise">3. Surface Denoising</button>
             </div>
-
-            <div id="studio-status">Initializing synchronized 3D WebGL viewport...</div>
-
-            <div class="ctrl-group">
-              <label class="ctrl-label" for="studio-case-select">Paper Surface Benchmark</label>
-              <select id="studio-case-select"></select>
+            <div class="showcase-head-right">
+              <div id="studio-status">Loading paper 3D benchmark cases...</div>
+              <label class="upload-pill" title="Run browser ONNX WASM inference on your own 64x64 grid">
+                <span>Test Custom .OBJ / .NPY (ONNX)</span>
+                <input id="studio-file-upload" type="file" accept=".obj,.npy" />
+              </label>
             </div>
-
-            <!-- Developable Methods -->
-            <div id="group-methods-dev" class="ctrl-group">
-              <div class="ctrl-label"><span>Method / Network Variant</span></div>
-              <div class="studio-btn-row-3">
-                <button type="button" class="pill-btn" data-dev-method="tno">TNO (C++)</button>
-                <button type="button" class="pill-btn" data-dev-method="net_s">Net-S</button>
-                <button type="button" class="pill-btn" data-dev-method="net_c">Net-C</button>
-              </div>
-              <div class="studio-btn-row-2" style="margin-top:4px;">
-                <button type="button" class="pill-btn active" data-dev-method="net_cf">Net-CF (2-Pass)</button>
-                <button type="button" class="pill-btn" data-dev-method="input">Raw Input</button>
-              </div>
-            </div>
-
-            <!-- Flatten Methods -->
-            <div id="group-methods-flat" class="ctrl-group hidden">
-              <div class="ctrl-label"><span>Flattening Variant</span></div>
-              <div class="studio-btn-row-2">
-                <button type="button" class="pill-btn" data-flat-method="init">Flatten-Init</button>
-                <button type="button" class="pill-btn" data-flat-method="tno">TNO (C++)</button>
-                <button type="button" class="pill-btn" data-flat-method="net">Net (Unweighted)</button>
-                <button type="button" class="pill-btn active" data-flat-method="net_w">Net-W (Curvature)</button>
-              </div>
-            </div>
-
-            <!-- Denoise Controls -->
-            <div id="group-methods-den" class="ctrl-group hidden">
-              <div class="ctrl-label"><span>Noise Magnitude (<span class="no-upper">&sigma;</span>)</span></div>
-              <div class="studio-btn-row-4">
-                <button type="button" class="pill-btn" data-den-noise="0.001">0.001</button>
-                <button type="button" class="pill-btn" data-den-noise="0.005">0.005</button>
-                <button type="button" class="pill-btn active" data-den-noise="0.010">0.010</button>
-                <button type="button" class="pill-btn" data-den-noise="0.015">0.015</button>
-              </div>
-              <div class="ctrl-label" style="margin-top:4px;"><span>Right Target Reference</span></div>
-              <div class="studio-btn-row-2">
-                <button type="button" class="pill-btn active" data-den-right="opt">GSO-Net Denoised</button>
-                <button type="button" class="pill-btn" data-den-right="clean">Clean Ground Truth</button>
-              </div>
-            </div>
-
-            <div class="studio-btn-row-2">
-              <button id="btn-run-live-onnx" type="button" class="pill-btn btn-onnx-cta">Run Live ONNX</button>
-              <button id="btn-gen-bezier" type="button" class="pill-btn btn-bezier-cta">Unseen B&eacute;zier</button>
-            </div>
-
-            <div class="ctrl-group">
-              <div class="ctrl-label"><span>Bend Deformation</span><span id="val-bend">0.00</span></div>
-              <input id="slider-bend" type="range" min="-1" max="1" step="0.02" value="0" />
-              <div class="ctrl-label"><span>Twist Deformation</span><span id="val-twist">0.00</span></div>
-              <input id="slider-twist" type="range" min="-1" max="1" step="0.02" value="0" />
-              <div class="ctrl-label"><span>Gaussian Bump</span><span id="val-bump">0.00</span></div>
-              <input id="slider-bump" type="range" min="-0.8" max="0.8" step="0.02" value="0" />
-              <div class="ctrl-label"><span>Synthetic Noise <span class="no-upper">&sigma;</span></span><span id="val-noise">0.000</span></div>
-              <input id="slider-noise" type="range" min="0" max="0.02" step="0.001" value="0" />
-            </div>
-
-            <div class="ctrl-group">
-              <div class="ctrl-label"><span>Surface Shading</span></div>
-              <div class="studio-btn-row-3">
-                <button type="button" class="pill-btn active" data-shading="heatmap">Curv. / Iso</button>
-                <button type="button" class="pill-btn" data-shading="deviation">Dev. d_H</button>
-                <button type="button" class="pill-btn" data-shading="normals">Normals</button>
-              </div>
-              <div class="studio-btn-row-2">
-                <button type="button" class="pill-btn" data-shading="grid">Quad Grid (64&times;64)</button>
-                <button type="button" class="pill-btn" data-shading="clay">Studio Clay</button>
-              </div>
-            </div>
-
-            <div class="ctrl-group">
-              <label class="ctrl-label" for="studio-file-upload">Custom 64&times;64 Grid (.obj / .npy)</label>
-              <input id="studio-file-upload" type="file" accept=".obj,.npy" class="file-btn" />
-            </div>
-
-            <label class="chk-row"><input id="chk-ghost" type="checkbox" checked /> Show Input Ghost Wireframe on Output</label>
-            <label class="chk-row"><input id="chk-handles" type="checkbox" checked /> Draggable 3D Control Handles (Left)</label>
-
-            <button id="btn-reset-deform" type="button" class="pill-btn">Reset Deformation</button>
-            <div class="studio-btn-row-2">
-              <button id="btn-export-in" type="button" class="pill-btn">Export Input .OBJ</button>
-              <button id="btn-export-out" type="button" class="pill-btn active">Export Output .OBJ</button>
-            </div>
-          </aside>
-
-          <div class="card studio-viewport-card">
-            <div class="studio-toolbar">
-              <div class="studio-toolbar-group">
-                <button type="button" class="pill-btn active" data-view-mode="split">Side-by-Side (Left | Right)</button>
-                <button type="button" class="pill-btn" data-view-mode="single">Single Output Focus</button>
-              </div>
-              <div class="studio-toolbar-group">
-                <button id="btn-auto-rotate" type="button" class="pill-btn">Auto-Rotate</button>
-                <button id="btn-reset-cam" type="button" class="pill-btn">Reset Camera</button>
-              </div>
-            </div>
-
-            <div class="left-ref-bar" id="left-ref-bar" aria-label="Left Viewport Reference Selector">
-              <span class="left-ref-label">LEFT VIEWPORT:</span>
-              <button type="button" class="pill-btn active" data-left-ref="input">Raw Input</button>
-            </div>
-
-            <div id="studio-canvas-wrap">
-              <div id="vp-divider" class="vp-divider" aria-hidden="true"></div>
-              <span id="vp-badge-left" class="vp-badge vp-badge-left">INPUT</span>
-              <span id="vp-badge-right" class="vp-badge vp-badge-right">OUTPUT</span>
-            </div>
-
-            <div id="studio-case-gallery" class="studio-case-gallery" aria-label="Benchmark Case Thumbnails"></div>
-
-            <div class="studio-case-note">
-              <span id="studio-case-desc">Select a paper case or drag the red 3D control handles directly on the left surface.</span>
-              <span>Tip: Scroll to zoom &middot; Left-drag background to orbit &middot; Right-drag to pan</span>
-            </div>
-
-            <div id="studio-legend" class="studio-legend"></div>
-
-            <div class="hud-bar">
-              <div class="hud-item"><span id="hud-l1">Gaussian K_A (In &rarr; Out)</span><strong id="hud-v1">&mdash;</strong></div>
-              <div class="hud-item"><span id="hud-l2">Curvature Cut K_A-r</span><strong id="hud-v2">&mdash;</strong></div>
-              <div class="hud-item"><span id="hud-l3">Proximity d_H</span><strong id="hud-v3">&mdash;</strong></div>
-              <div class="hud-item"><span id="hud-l4">Source / Latency</span><strong id="hud-v4">&mdash;</strong></div>
-            </div>
-
-            <div id="case-scoreboard" class="case-scoreboard"></div>
           </div>
+
+          <div class="showcase-toolbar">
+            <!-- Task-specific right model selection -->
+            <div id="bar-methods-dev" class="showcase-ctrl-group">
+              <span class="bar-label">RIGHT OUTPUT:</span>
+              <button type="button" class="pill-btn active" data-dev-method="net_cf">Net-CF (0.026s)</button>
+              <button type="button" class="pill-btn" data-dev-method="net_s">Net-S (0.013s)</button>
+              <button type="button" class="pill-btn" data-dev-method="net_c">Net-C (0.013s)</button>
+              <button type="button" class="pill-btn" data-dev-method="tno">TNO (38.3s)</button>
+            </div>
+
+            <div id="bar-methods-flat" class="showcase-ctrl-group hidden">
+              <span class="bar-label">RIGHT 2D OUTPUT:</span>
+              <button type="button" class="pill-btn active" data-flat-method="net_w">Net-W (0.015s)</button>
+              <button type="button" class="pill-btn" data-flat-method="net">Net (0.015s)</button>
+              <button type="button" class="pill-btn" data-flat-method="tno">TNO (4.24s)</button>
+              <button type="button" class="pill-btn" data-flat-method="init">Flatten-Init</button>
+            </div>
+
+            <div id="bar-methods-den" class="showcase-ctrl-group hidden">
+              <span class="bar-label">NOISE LEVEL (<span class="no-upper">&sigma;</span>):</span>
+              <button type="button" class="pill-btn" data-den-noise="0.001">0.001</button>
+              <button type="button" class="pill-btn" data-den-noise="0.005">0.005</button>
+              <button type="button" class="pill-btn active" data-den-noise="0.010">0.010</button>
+              <button type="button" class="pill-btn" data-den-noise="0.015">0.015</button>
+            </div>
+
+            <div class="showcase-ctrl-group">
+              <span class="bar-label">LEFT VIEW:</span>
+              <button type="button" class="pill-btn active" data-left-mode="input">Input Surface</button>
+              <button type="button" class="pill-btn" data-left-mode="baseline">TNO (38.3s) vs. Ours</button>
+            </div>
+
+            <div class="showcase-ctrl-group">
+              <span class="bar-label">STYLE:</span>
+              <button type="button" class="pill-btn active" data-shading="paper_heat">Paper Heatmap</button>
+              <button type="button" class="pill-btn" data-shading="paper_mesh">Quad Mesh</button>
+              <button type="button" class="pill-btn" data-shading="curvature">Curvature |k<sub>G</sub>|</button>
+              <button id="btn-auto-rotate" type="button" class="pill-btn">Auto-Rotate</button>
+              <button id="btn-reset-cam" type="button" class="pill-btn">Reset View</button>
+              <button id="btn-export-out" type="button" class="pill-btn">Export .OBJ</button>
+            </div>
+          </div>
+
+          <div id="studio-canvas-wrap">
+            <div id="vp-divider" class="vp-divider" aria-hidden="true"></div>
+            <span id="vp-badge-left" class="vp-badge vp-badge-left">INPUT</span>
+            <span id="vp-badge-right" class="vp-badge vp-badge-right">MODEL OUTPUT</span>
+          </div>
+
+          <div id="studio-case-gallery" class="studio-case-gallery" aria-label="Benchmark Case Thumbnails"></div>
+
+          <div class="studio-case-note">
+            <span id="studio-case-desc">Select a paper case thumbnail above to inspect input vs. model output in synchronized 3D.</span>
+            <span>Drag to orbit &middot; Scroll to zoom &middot; Right-drag to pan (both views move in sync)</span>
+          </div>
+
+          <div id="studio-legend" class="studio-legend"></div>
+
+          <div class="hud-bar">
+            <div class="hud-item"><span id="hud-l1">Gaussian K<sub>A</sub> (In &rarr; Out)</span><strong id="hud-v1">&mdash;</strong></div>
+            <div class="hud-item"><span id="hud-l2">Curvature Reduction K<sub>A-r</sub></span><strong id="hud-v2">&mdash;</strong></div>
+            <div class="hud-item"><span id="hud-l3">Hausdorff Deviation d<sub>H</sub></span><strong id="hud-v3">&mdash;</strong></div>
+            <div class="hud-item"><span id="hud-l4">Source</span><strong id="hud-v4">&mdash;</strong></div>
+          </div>
+
+          <div id="case-scoreboard" class="case-scoreboard"></div>
         </div>
       </div>
     </section>
@@ -326,10 +267,10 @@
             <div class="method-caption">
               <h3 id="method-title">Unified Residual Geometric Image Pipeline &amp; Coarse-to-Fine Refinement</h3>
               <p id="method-desc">
-                All three tasks share one ResUNet backbone operating on (64, 64, 3) normalized grid coordinates. For Developable &amp; Denoise, GSO-Net predicts vertex displacements directly added to the normalized input; complex high-curvature patches invoke a second fine network (Net-F). For Flattening, the output branch predicts 2D residuals over a Flatten-Init plane matching average sample edge lengths.
+                All three tasks share one <code>ResUNet</code> backbone operating on <code>(64, 64, 3)</code> normalized grid coordinates. For Flattening (blue), the output branch predicts 2D offsets added to a uniform <code>Flatten-Init</code> plane. For Developable Optimization (yellow) and Denoising (green), the network outputs a residual displacement added to the input grid, with an optional second fine pass (<code>Net-F</code>) for high-curvature surfaces.
               </p>
               <div class="training-summary" id="method-summary">
-                Backbone: ResUNet / ResUNet_flat (nc=[16,32,64,128], 4 IMDB stages per level, 2.82M params) + Tanh[-1,1] output scaling to stabilize vertex updates.
+                Released architecture (<code>new_model.py</code>): <code>ResUNet</code> / <code>ResUNet_flat</code> with 4-level skip connections (<code>nc=[16,32,64,128]</code>, 4 IMDB blocks per level, 2.82M parameters).
               </div>
             </div>
           </div>
@@ -380,7 +321,7 @@
               <ul class="analysis-insights">
                 <li><strong>2,943&times; / 1,471&times; Acceleration:</strong> GPU/CNN execution cuts runtime from 38.256s per surface down to 13ms (Net-S/Net-C) and 26ms (Net-CF).</li>
                 <li><strong>Coarse-to-Fine Payoff (Net-S vs. Net-CF):</strong> Cascading Net-C &rarr; Net-F achieves comparable curvature reduction to Net-S (<code>0.8768</code> vs. <code>0.8776</code>) while cutting deformation error <code>d<sub>H-a</sub></code> from <code>0.608%</code> down to <code>0.517%</code> (&minus;37.24% vs. TNO).</li>
-                <li><strong>Complexity Advantage (Right Curve):</strong> While TNO slightly leads on nearly flat inputs (low K<sub>A</sub>), as input curvature K<sub>A</sub>(M) rises toward 0.8, TNO&rsquo;s <code>d<sub>H-a</sub></code> degrades sharply above 1.3% whereas Net-C / Net-CF stay flat (~0.5%&ndash;0.75%).</li>
+                <li><strong>Complexity Advantage (Right Curve):</strong> While TNO slightly leads on nearly flat inputs (low K<sub>A</sub>), as surface curvature K<sub>A</sub>(M) rises toward 0.8, TNO&rsquo;s <code>d<sub>H-a</sub></code> climbs up to ~1.45% whereas Net-CF stays around ~0.8% and Net-C around ~0.68%.</li>
               </ul>
             </div>
             <div class="analysis-fig-wrap">

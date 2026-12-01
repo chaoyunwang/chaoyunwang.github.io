@@ -3,8 +3,8 @@
   "developable": [
     {
       "id": "dev_9990",
-      "title": "Case #9990 \u00b7 Gentle Ridge",
-      "desc": "Smooth gentle ridge surface (K_A = 501, lowest initial curvature)",
+      "title": "Case #9990 \u00b7 K_A = 0.131",
+      "desc": "Low-curvature gentle ridge surface (K_A(M) = 0.131)",
       "ka_in": 0.13,
       "methods": {
         "input": {
@@ -67,8 +67,8 @@
     },
     {
       "id": "dev_2827",
-      "title": "Case #2827 \u00b7 Asymmetric Saddle",
-      "desc": "Moderate saddle with negative Gaussian curvature dominant (K_A = 999)",
+      "title": "Case #2827 \u00b7 K_A = 0.260",
+      "desc": "Moderate anticlastic saddle surface (K_A(M) = 0.260)",
       "ka_in": 0.26,
       "methods": {
         "input": {
@@ -131,8 +131,8 @@
     },
     {
       "id": "dev_2808",
-      "title": "Case #2808 \u00b7 Double-Curved Wave",
-      "desc": "Compound positive/negative curvature wave patch (K_A = 1,410)",
+      "title": "Case #2808 \u00b7 K_A = 0.367",
+      "desc": "Medium-complexity double-curved wave surface (K_A(M) = 0.367)",
       "ka_in": 0.37,
       "methods": {
         "input": {
@@ -195,8 +195,8 @@
     },
     {
       "id": "dev_5065",
-      "title": "Case #5065 \u00b7 Steep Multi-Fold",
-      "desc": "Steep undulating fold where TNO distorts shape substantially (K_A = 2,023)",
+      "title": "Case #5065 \u00b7 K_A = 0.526",
+      "desc": "Steep multi-fold freeform surface (K_A(M) = 0.526)",
       "ka_in": 0.53,
       "methods": {
         "input": {
@@ -259,8 +259,8 @@
     },
     {
       "id": "dev_9923",
-      "title": "Case #9923 \u00b7 Deep Anticlastic",
-      "desc": "Strong hyperbolic curvature saddle stress test (K_A = 2,535)",
+      "title": "Case #9923 \u00b7 K_A = 0.660",
+      "desc": "High-curvature deep hyperbolic saddle (K_A(M) = 0.660)",
       "ka_in": 0.66,
       "methods": {
         "input": {
@@ -323,8 +323,8 @@
     },
     {
       "id": "dev_4196",
-      "title": "Case #4196 \u00b7 Extreme Complexity",
-      "desc": "Highest complexity freeform benchmark surface in paper comparison (K_A = 3,057)",
+      "title": "Case #4196 \u00b7 K_A = 0.795",
+      "desc": "Extreme-curvature freeform benchmark surface (K_A(M) = 0.795)",
       "ka_in": 0.8,
       "methods": {
         "input": {
@@ -389,8 +389,8 @@
   "flatten": [
     {
       "id": "flat_9990",
-      "title": "Case #9990 \u00b7 Gentle Ridge",
-      "desc": "Smooth gentle ridge surface (K_A = 501, lowest initial curvature)",
+      "title": "Case #9990 \u00b7 K_A = 0.131",
+      "desc": "Low-curvature gentle ridge surface (K_A(M) = 0.131)",
       "methods": {
         "input": {
           "label": "3D Input",
@@ -440,8 +440,8 @@
     },
     {
       "id": "flat_2827",
-      "title": "Case #2827 \u00b7 Asymmetric Saddle",
-      "desc": "Moderate saddle with negative Gaussian curvature dominant (K_A = 999)",
+      "title": "Case #2827 \u00b7 K_A = 0.260",
+      "desc": "Moderate anticlastic saddle surface (K_A(M) = 0.260)",
       "methods": {
         "input": {
           "label": "3D Input",
@@ -491,8 +491,8 @@
     },
     {
       "id": "flat_2808",
-      "title": "Case #2808 \u00b7 Double-Curved Wave",
-      "desc": "Compound positive/negative curvature wave patch (K_A = 1,410)",
+      "title": "Case #2808 \u00b7 K_A = 0.367",
+      "desc": "Medium-complexity double-curved wave surface (K_A(M) = 0.367)",
       "methods": {
         "input": {
           "label": "3D Input",
@@ -542,8 +542,8 @@
     },
     {
       "id": "flat_5065",
-      "title": "Case #5065 \u00b7 Steep Multi-Fold",
-      "desc": "Steep undulating fold where TNO distorts shape substantially (K_A = 2,023)",
+      "title": "Case #5065 \u00b7 K_A = 0.526",
+      "desc": "Steep multi-fold freeform surface (K_A(M) = 0.526)",
       "methods": {
         "input": {
           "label": "3D Input",
@@ -593,8 +593,8 @@
     },
     {
       "id": "flat_9923",
-      "title": "Case #9923 \u00b7 Deep Anticlastic",
-      "desc": "Strong hyperbolic curvature saddle stress test (K_A = 2,535)",
+      "title": "Case #9923 \u00b7 K_A = 0.660",
+      "desc": "High-curvature deep hyperbolic saddle (K_A(M) = 0.660)",
       "methods": {
         "input": {
           "label": "3D Input",
@@ -644,8 +644,8 @@
     },
     {
       "id": "flat_4196",
-      "title": "Case #4196 \u00b7 Extreme Complexity",
-      "desc": "Highest complexity freeform benchmark surface in paper comparison (K_A = 3,057)",
+      "title": "Case #4196 \u00b7 K_A = 0.795",
+      "desc": "Extreme-curvature freeform benchmark surface (K_A(M) = 0.795)",
       "methods": {
         "input": {
           "label": "3D Input",
@@ -697,8 +697,8 @@
   "denoise": [
     {
       "id": "den_9987",
-      "title": "Case #9987 \u00b7 Complex Saddle (K_A = 3,165)",
-      "desc": "High-curvature double-curved saddle across \u03c3 \u2208 {0.001, 0.005, 0.010, 0.015}",
+      "title": "Case #9987 \u00b7 Complex Saddle (K_A = 0.820)",
+      "desc": "High-curvature smooth ground truth tested across noise \u03c3 \u2208 {0.001, 0.005, 0.010, 0.015}",
       "clean_file": "meshes/den_9987_clean.bin",
       "ka_clean": 0.82,
       "fair_clean": 0.00102,
@@ -752,8 +752,8 @@
     },
     {
       "id": "den_10067",
-      "title": "Case #10067 \u00b7 Freeform Wave (K_A = 891)",
-      "desc": "Smooth architectural wave benchmark across \u03c3 \u2208 {0.001, 0.005, 0.010, 0.015}",
+      "title": "Case #10067 \u00b7 Freeform Wave (K_A = 0.230)",
+      "desc": "Moderate-curvature smooth ground truth tested across noise \u03c3 \u2208 {0.001, 0.005, 0.010, 0.015}",
       "clean_file": "meshes/den_10067_clean.bin",
       "ka_clean": 0.23,
       "fair_clean": 0.000957,
