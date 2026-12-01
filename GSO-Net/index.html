@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GSO-Net | Grid Surface Optimization via Learning Geometric Constraints (AAAI 2024)</title>
-  <meta name="description" content="Official project page and interactive 3D ONNX Studio for GSO-Net: Grid Surface Optimization via Learning Geometric Constraints (AAAI 2024)." />
+  <meta name="description" content="Official AAAI 2024 project page and interactive 3D results showcase for GSO-Net: Grid Surface Optimization via Learning Geometric Constraints." />
   <link rel="icon" href="./static/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,7 +30,7 @@
       </a>
       <nav class="nav-links" aria-label="Section navigation">
         <a href="#abstract">Overview</a>
-        <a href="#studio">3D ONNX Studio</a>
+        <a href="#studio">3D Results</a>
         <a href="#method">Methodology</a>
         <a href="#analysis">Quantitative Analysis</a>
         <a href="#results">Visual Gallery</a>
@@ -64,7 +64,7 @@
           <span>&middot;</span>
           <span><sup>2</sup>National Engineering Research Center of Visual Information and Applications</span>
           <span>&middot;</span>
-          <span><sup>3</sup>IAIR, Xi&rsquo;an Jiaotong University</span>
+          <span><sup>3</sup>Institute of Artificial Intelligence and Robotics, Xi&rsquo;an Jiaotong University</span>
           <span>&middot;</span>
           <span><sup>*</sup>Corresponding Author</span>
         </div>
@@ -72,12 +72,10 @@
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://ojs.aaai.org/index.php/AAAI/article/view/28656" target="_blank" rel="noopener">Paper (AAAI OJS)</a>
           <a class="btn btn-outline" href="https://github.com/chaoyunwang/GSO-Net" target="_blank" rel="noopener">GitHub Code</a>
-          <a class="btn btn-accent" href="https://huggingface.co/spaces/Chao-Yun/GSO-Net" target="_blank" rel="noopener">HF Static Space</a>
-          <a class="btn btn-outline" href="https://huggingface.co/Chao-Yun/GSO-Net" target="_blank" rel="noopener">HF Model Hub</a>
-          <a class="btn btn-outline" href="#studio">Live 3D ONNX Studio</a>
+          <a class="btn btn-accent" href="#studio">3D Results Showcase</a>
           <a class="btn btn-outline" href="https://s3.amazonaws.com/pf-user-files-01/u-59356/uploads/2024-01-03/xw13yt0/poster.pdf" target="_blank" rel="noopener">Poster PDF</a>
           <a class="btn btn-outline" href="https://pan.baidu.com/s/1ix180sdTiRMA4t00s09SXg?pwd=g88h" target="_blank" rel="noopener">Supplementary (pwd: g88h)</a>
-          <button class="btn btn-ghost" type="button" data-copy-target="bibtex-main">Copy BibTeX</button>
+          <button class="btn btn-ghost" type="button" data-copy-target="bibtex-main" data-copy-label="BibTeX">Copy BibTeX</button>
         </div>
 
         <figure class="teaser-card">
@@ -248,16 +246,17 @@
         <div class="section-head">
           <span class="section-kicker">03 / Methodology</span>
           <h2>From Discrete Grid Surfaces to Self-Supervised Convolutional Constraints</h2>
-          <p class="section-desc">Explore the five core engineering pillars that enable <code>ResUNet</code> to match or surpass C++ numerical solvers in 13&ndash;26 milliseconds.</p>
+          <p class="section-desc">Explore the six core methodology pillars from the AAAI 2024 paper that enable <code>ResUNet</code> to match or surpass C++ numerical solvers in 13&ndash;26 milliseconds.</p>
         </div>
 
         <div class="method-shell card">
           <div class="method-tabs" role="tablist" aria-label="Methodology stages">
             <button class="tab-btn active" type="button" data-method="pipeline">1. Pipeline &amp; Net-CF</button>
             <button class="tab-btn" type="button" data-method="duality">2. Grid &harr; Image Duality</button>
-            <button class="tab-btn" type="button" data-method="kernels">3. Fixed-Kernel Losses</button>
-            <button class="tab-btn" type="button" data-method="dataset">4. Dataset &amp; Augmentation</button>
-            <button class="tab-btn" type="button" data-method="training">5. Curriculum &amp; Pareto</button>
+            <button class="tab-btn" type="button" data-method="curvature">3. Discrete Curvature (Fig. 3)</button>
+            <button class="tab-btn" type="button" data-method="kernels">4. Constant Kernels &amp; Losses (Fig. 4)</button>
+            <button class="tab-btn" type="button" data-method="dataset">5. Dataset &amp; Augmentation</button>
+            <button class="tab-btn" type="button" data-method="training">6. Curriculum &amp; Pareto</button>
           </div>
 
           <div class="method-view">
@@ -387,12 +386,12 @@
               </div>
               <ul class="analysis-insights">
                 <li><strong>No Breakdown Near Grid Resolution:</strong> Because a 64&times;64 unit patch has inter-vertex spacing ~<code>1/64 = 0.0156</code>, &sigma;=0.015 induces massive <code>61.59&deg;</code> face normal corruption. Yet GSO-Net still cuts normal error by <strong>94.30%</strong> down to <code>3.544&deg;</code> without over-smoothing sharp global silhouette edges.</li>
-                <li><strong>Self-Supervised Fairness Regularization:</strong> Initialized from <code>pretrained_auto_en-de.pth</code> and regularized with <code>W<sub>fair</sub></code> collinearity stencils, requiring zero ground-truth clean labels at deployment.</li>
+                <li><strong>Self-Supervised Fairness Regularization:</strong> Initialized from <code>pretrained_auto_en-de.pth</code> and trained with <code>Loss<sub>denoise</sub> = w<sub>in</sub>&middot;loss<sub>in</sub> + w<sub>fair</sub>&middot;loss<sub>fair</sub></code>, requiring zero ground-truth clean labels during training or inference.</li>
               </ul>
             </div>
             <div class="analysis-fig-wrap">
-              <img src="./static/images/gauss.jpg" alt="Discrete 6-triangle Gaussian curvature stencil on regular grid geometric images" class="zoomable" />
-              <p class="sub-cap"><strong>Paper Fig. 3:</strong> Exact discrete 6-triangle neighborhood over the regular 2D grid tensor used to differentiate Gaussian curvature and collinearity fairness.</p>
+              <img src="./static/images/multi-denosie_few_full.jpg" alt="Paper Fig. 9 Surface Denoising results from sigma=0.001 to sigma=0.015" class="zoomable" />
+              <p class="sub-cap"><strong>Paper Fig. 9:</strong> Surface Denoising results from &sigma;=0.001 to &sigma;=0.015 showing (A) noisy inputs and (B) GSO-Net denoised outputs alongside the clean reference (a).</p>
             </div>
           </div>
 
@@ -461,9 +460,9 @@
     <section class="section section-alt" id="models">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker">06 / Open-Source Release &amp; Cloud Ecosystem</span>
-          <h2>10-Model Zoo (PyTorch + Browser ONNX) &amp; Reproducible CLI</h2>
-          <p class="section-desc">Hosted on Hugging Face Hub (<code>Chao-Yun/GSO-Net</code>) and runnable natively inside the browser via opset-14 ONNX WASM.</p>
+          <span class="section-kicker">06 / Open-Source Release &amp; Reproducibility</span>
+          <h2>Pretrained Model Zoo &amp; Reproducible CLI</h2>
+          <p class="section-desc">All 9 task checkpoints plus the Stage-1 identity pretraining model from the AAAI 2024 release. Four browser-ready opset-14 ONNX weights are bundled directly with this page for custom mesh testing.</p>
         </div>
 
         <div class="zoo-shell card" style="margin-bottom:22px;">
@@ -483,7 +482,7 @@
                   <th>Task</th>
                   <th>Architecture</th>
                   <th>Params</th>
-                  <th>Browser ONNX Status</th>
+                  <th>Availability</th>
                   <th>Interactive Action</th>
                 </tr>
               </thead>
@@ -493,64 +492,64 @@
                   <td>Developable</td>
                   <td><code>ResUNet &rarr; ResUNet</code></td>
                   <td>2.82M &times; 2</td>
-                  <td><span class="status-badge status-live">ONNX WASM Live</span></td>
-                  <td><button type="button" class="pill-btn" data-jump-studio="developable" data-jump-method="net_cf">Try in Studio</button></td>
+                  <td><span class="status-badge status-live">ONNX Bundled + 3D Showcase</span></td>
+                  <td><button type="button" class="pill-btn" data-jump-studio="developable" data-jump-method="net_cf">Inspect in 3D</button></td>
                 </tr>
                 <tr data-zoo-task="developable">
                   <td><code>Developable_Net-C</code></td>
                   <td>Developable (Stage 1)</td>
                   <td><code>ResUNet (3&rarr;3 ch)</code></td>
                   <td>2,820,832</td>
-                  <td><span class="status-badge status-live">ONNX WASM Live</span></td>
-                  <td><button type="button" class="pill-btn" data-jump-studio="developable" data-jump-method="net_c">Try in Studio</button></td>
+                  <td><span class="status-badge status-live">ONNX Bundled + 3D Showcase</span></td>
+                  <td><button type="button" class="pill-btn" data-jump-studio="developable" data-jump-method="net_c">Inspect in 3D</button></td>
                 </tr>
                 <tr data-zoo-task="developable">
                   <td><code>Developable_Net-F</code></td>
                   <td>Developable (Stage 2)</td>
                   <td><code>ResUNet (3&rarr;3 ch)</code></td>
                   <td>2,820,832</td>
-                  <td><span class="status-badge status-live">ONNX WASM Live</span></td>
-                  <td><button type="button" class="pill-btn" data-jump-studio="developable" data-jump-method="net_cf">Cascade in Studio</button></td>
+                  <td><span class="status-badge status-live">ONNX Bundled + 3D Showcase</span></td>
+                  <td><button type="button" class="pill-btn" data-jump-studio="developable" data-jump-method="net_cf">Inspect Cascade</button></td>
                 </tr>
                 <tr data-zoo-task="developable">
                   <td><code>Developable_Net-S</code></td>
                   <td>Developable (Single)</td>
                   <td><code>ResUNet (3&rarr;3 ch)</code></td>
                   <td>2,820,832</td>
-                  <td><span class="status-badge status-live">ONNX WASM Live</span></td>
-                  <td><button type="button" class="pill-btn" data-jump-studio="developable" data-jump-method="net_s">Try in Studio</button></td>
+                  <td><span class="status-badge status-live">ONNX Bundled + 3D Showcase</span></td>
+                  <td><button type="button" class="pill-btn" data-jump-studio="developable" data-jump-method="net_s">Inspect in 3D</button></td>
                 </tr>
                 <tr data-zoo-task="flatten">
                   <td><code>Flatten_Net-W</code></td>
                   <td>Surface Flattening</td>
                   <td><code>ResUNet_flat (3&rarr;2 ch)</code></td>
                   <td>2,820,688</td>
-                  <td><span class="status-badge status-hub">Precomputed 3D + Export CLI</span></td>
-                  <td><button type="button" class="pill-btn" data-jump-studio="flatten" data-jump-method="net_w">View 3D&rarr;2D Case</button></td>
+                  <td><span class="status-badge status-hub">3D&rarr;2D Showcase + PyTorch .pth</span></td>
+                  <td><button type="button" class="pill-btn" data-jump-studio="flatten" data-jump-method="net_w">Inspect 3D&rarr;2D</button></td>
                 </tr>
                 <tr data-zoo-task="flatten">
                   <td><code>Flatten_Net</code></td>
                   <td>Surface Flattening</td>
                   <td><code>ResUNet_flat (3&rarr;2 ch)</code></td>
                   <td>2,820,688</td>
-                  <td><span class="status-badge status-hub">Precomputed 3D + Export CLI</span></td>
-                  <td><button type="button" class="pill-btn" data-jump-studio="flatten" data-jump-method="net">View 3D&rarr;2D Case</button></td>
+                  <td><span class="status-badge status-hub">3D&rarr;2D Showcase + PyTorch .pth</span></td>
+                  <td><button type="button" class="pill-btn" data-jump-studio="flatten" data-jump-method="net">Inspect 3D&rarr;2D</button></td>
                 </tr>
                 <tr data-zoo-task="denoise">
                   <td><code>Denoise_0.001</code> .. <code>Denoise_0.015</code> (4 models)</td>
                   <td>Surface Denoising</td>
                   <td><code>ResUNet (3&rarr;3 ch)</code></td>
                   <td>2,820,832</td>
-                  <td><span class="status-badge status-hub">Precomputed 3D + Export CLI</span></td>
-                  <td><button type="button" class="pill-btn" data-jump-studio="denoise" data-jump-sigma="0.010">Inspect Suites</button></td>
+                  <td><span class="status-badge status-hub">3D Showcase + PyTorch .pth</span></td>
+                  <td><button type="button" class="pill-btn" data-jump-studio="denoise" data-jump-sigma="0.010">Inspect Denoising</button></td>
                 </tr>
                 <tr data-zoo-task="pretrain">
                   <td><code>pretrained_auto_en-de</code></td>
                   <td>Stage-1 Identity Pretrain</td>
                   <td><code>ResUNet (3&rarr;3 ch)</code></td>
                   <td>2,820,832</td>
-                  <td><span class="status-badge status-live">ONNX WASM Live</span></td>
-                  <td><button type="button" class="pill-btn" data-jump-studio="denoise" data-jump-sigma="0.010">Try Proxy Denoise</button></td>
+                  <td><span class="status-badge status-live">Stage-1 Pretrain (ONNX Bundled)</span></td>
+                  <td><button type="button" class="pill-btn" data-jump-method-tab="training">See Stage-1 Curriculum</button></td>
                 </tr>
               </tbody>
             </table>
@@ -560,31 +559,26 @@
         <div class="code-shell card">
           <div class="code-tabs">
             <button class="tab-btn active" type="button" data-code="setup">1. Setup</button>
-            <button class="tab-btn" type="button" data-code="infer">2. Inference (Net-S / Net-CF)</button>
-            <button class="tab-btn" type="button" data-code="onnx">3. Export Browser ONNX</button>
-            <button class="tab-btn" type="button" data-code="train">4. Train Curriculum</button>
-            <button class="tab-btn" type="button" data-code="eval">5. Evaluate Metrics</button>
+            <button class="tab-btn" type="button" data-code="infer">2. Single-Mesh Inference (.obj)</button>
+            <button class="tab-btn" type="button" data-code="test">3. Test-Set Evaluation (test.py)</button>
+            <button class="tab-btn" type="button" data-code="train">4. Two-Stage Training (main.py)</button>
+            <button class="tab-btn" type="button" data-code="eval">5. Metrics &amp; Data Utils</button>
           </div>
           <div class="code-box">
             <button class="copy-code-btn" type="button" id="copy-code-btn">Copy</button>
             <pre><code id="code-snippet">git clone https://github.com/chaoyunwang/GSO-Net.git
 cd GSO-Net
 conda create -n gsonet python=3.10 -y && conda activate gsonet
-pip install torch numpy scipy pywavefront onnx onnxruntime</code></pre>
+pip install torch torchvision numpy scipy pywavefront tensorboard</code></pre>
           </div>
         </div>
 
         <div class="assets-hub">
           <div class="assets-grid">
             <div class="asset-card card">
-              <h4>GitHub Source Code</h4>
-              <p>Complete PyTorch training, inference, geometric kernel losses, and evaluation scripts.</p>
+              <h4>Official GitHub Code</h4>
+              <p>Complete PyTorch training, inference, geometric kernel losses, and metric evaluation scripts.</p>
               <a class="asset-link" href="https://github.com/chaoyunwang/GSO-Net" target="_blank" rel="noopener">github.com/chaoyunwang/GSO-Net &rarr;</a>
-            </div>
-            <div class="asset-card card">
-              <h4>Hugging Face Model &amp; Space</h4>
-              <p>Unified cloud Model Hub (<code>.pth</code> + <code>.onnx</code>) and serverless Static Web Studio.</p>
-              <a class="asset-link" href="https://huggingface.co/spaces/Chao-Yun/GSO-Net" target="_blank" rel="noopener">Chao-Yun/GSO-Net &rarr;</a>
             </div>
             <div class="asset-card card">
               <h4>10,401-Surface Dataset (1 GB)</h4>
@@ -595,6 +589,14 @@ pip install torch numpy scipy pywavefront onnx onnxruntime</code></pre>
               <h4>All 9 Pretrained Weights</h4>
               <p>Original full checkpoint archive for Developable, Flatten, and Denoising tasks.</p>
               <a class="asset-link" href="https://pan.baidu.com/s/1HHdra4dXLSlORJ_pufKWKA?pwd=lpx4" target="_blank" rel="noopener">Baidu Pan (pwd: lpx4) &rarr;</a>
+            </div>
+            <div class="asset-card card">
+              <h4>Test-Set Results (2 GB) &amp; Figure Meshes</h4>
+              <p>Complete <code>Task-test_result</code> outputs and raw 3D paper/supplementary figure meshes.</p>
+              <div class="asset-links-row">
+                <a class="asset-link" href="https://pan.baidu.com/s/13ZKN6FJIXi0PFUnFZ0U_2w?pwd=50fp" target="_blank" rel="noopener">Task Results (pwd: 50fp) &rarr;</a>
+                <a class="asset-link" href="https://pan.baidu.com/s/1_85v8fakIsOwaBquoxjsOA?pwd=oadw" target="_blank" rel="noopener">Figure-file (pwd: oadw) &rarr;</a>
+              </div>
             </div>
           </div>
         </div>
@@ -609,7 +611,7 @@ pip install torch numpy scipy pywavefront onnx onnxruntime</code></pre>
           <h2>BibTeX</h2>
         </div>
         <div class="bib-card card">
-          <button class="copy-code-btn" type="button" data-copy-target="bibtex-main">Copy BibTeX</button>
+          <button class="copy-code-btn" type="button" data-copy-target="bibtex-main" data-copy-label="BibTeX">Copy BibTeX</button>
           <pre><code id="bibtex-main">@inproceedings{wang2024gso,
   title={GSO-Net: Grid Surface Optimization via Learning Geometric Constraints},
   author={Wang, Chaoyun and Xin, Jingmin and Zheng, Nanning and Jiang, Caigui},
@@ -630,10 +632,11 @@ pip install torch numpy scipy pywavefront onnx onnxruntime</code></pre>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>GSO-Net &middot; AAAI 2024 &middot; <a href="https://github.com/chaoyunwang/GSO-Net" target="_blank" rel="noopener">GitHub</a> &middot; <a href="https://huggingface.co/spaces/Chao-Yun/GSO-Net" target="_blank" rel="noopener">HF Live Space</a> &middot; <a href="https://huggingface.co/Chao-Yun/GSO-Net" target="_blank" rel="noopener">HF Models</a></span>
-      <span id="copy-toast" class="copy-toast" role="status" aria-live="polite"></span>
+      <span>GSO-Net &middot; AAAI 2024 &middot; <a href="https://ojs.aaai.org/index.php/AAAI/article/view/28656" target="_blank" rel="noopener">Paper (AAAI OJS)</a> &middot; <a href="https://github.com/chaoyunwang/GSO-Net" target="_blank" rel="noopener">GitHub Code</a> &middot; <a href="#top">Back to Top</a></span>
     </div>
   </footer>
+
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
 
   <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure preview">
     <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close preview">&times;</button>

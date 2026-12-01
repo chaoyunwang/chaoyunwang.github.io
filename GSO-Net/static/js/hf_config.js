@@ -9,5 +9,11 @@ window.GSONET_STUDIO_CONFIG = {
   githubUrl: "https://github.com/chaoyunwang/GSO-Net",
   assetsBase: "./static/studio",
   modelsBase: "./static/models/onnx",
-  fallbackModelsBase: "https://huggingface.co/Chao-Yun/GSO-Net/resolve/main/onnx",
+  fallbackModelsBase: "",
+  availableOnnx: [
+    "Developable_Net-S.onnx",
+    "Developable_Net-C.onnx",
+    "Developable_Net-F.onnx",
+    "pretrained_auto_en-de.onnx",
+  ],
 };

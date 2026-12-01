@@ -30,7 +30,7 @@
           "fair_in": 0.000558
         },
         "net_s": {
-          "label": "Net-S (ONNX, 0.013s)",
+          "label": "Net-S (Ours, 0.013s)",
           "desc": "Single-Stage GSO-Net",
           "file": "meshes/dev_9990_net_s.bin",
           "ka": 0.0081,
@@ -41,7 +41,7 @@
           "fair_in": 0.000558
         },
         "net_c": {
-          "label": "Net-C (ONNX, 0.013s)",
+          "label": "Net-C (Ours, 0.013s)",
           "desc": "Coarse Stage GSO-Net",
           "file": "meshes/dev_9990_net_c.bin",
           "ka": 0.0127,
@@ -52,7 +52,7 @@
           "fair_in": 0.000558
         },
         "net_cf": {
-          "label": "Net-CF (ONNX, 0.026s)",
+          "label": "Net-CF (Ours, 0.026s)",
           "desc": "Coarse-to-Fine GSO-Net",
           "file": "meshes/dev_9990_net_cf.bin",
           "ka": 0.0067,
@@ -94,7 +94,7 @@
           "fair_in": 0.001338
         },
         "net_s": {
-          "label": "Net-S (ONNX, 0.013s)",
+          "label": "Net-S (Ours, 0.013s)",
           "desc": "Single-Stage GSO-Net",
           "file": "meshes/dev_2827_net_s.bin",
           "ka": 0.0387,
@@ -105,7 +105,7 @@
           "fair_in": 0.001338
         },
         "net_c": {
-          "label": "Net-C (ONNX, 0.013s)",
+          "label": "Net-C (Ours, 0.013s)",
           "desc": "Coarse Stage GSO-Net",
           "file": "meshes/dev_2827_net_c.bin",
           "ka": 0.0315,
@@ -116,7 +116,7 @@
           "fair_in": 0.001338
         },
         "net_cf": {
-          "label": "Net-CF (ONNX, 0.026s)",
+          "label": "Net-CF (Ours, 0.026s)",
           "desc": "Coarse-to-Fine GSO-Net",
           "file": "meshes/dev_2827_net_cf.bin",
           "ka": 0.0236,
@@ -158,7 +158,7 @@
           "fair_in": 0.001385
         },
         "net_s": {
-          "label": "Net-S (ONNX, 0.013s)",
+          "label": "Net-S (Ours, 0.013s)",
           "desc": "Single-Stage GSO-Net",
           "file": "meshes/dev_2808_net_s.bin",
           "ka": 0.0287,
@@ -169,7 +169,7 @@
           "fair_in": 0.001385
         },
         "net_c": {
-          "label": "Net-C (ONNX, 0.013s)",
+          "label": "Net-C (Ours, 0.013s)",
           "desc": "Coarse Stage GSO-Net",
           "file": "meshes/dev_2808_net_c.bin",
           "ka": 0.0457,
@@ -180,7 +180,7 @@
           "fair_in": 0.001385
         },
         "net_cf": {
-          "label": "Net-CF (ONNX, 0.026s)",
+          "label": "Net-CF (Ours, 0.026s)",
           "desc": "Coarse-to-Fine GSO-Net",
           "file": "meshes/dev_2808_net_cf.bin",
           "ka": 0.0328,
@@ -222,7 +222,7 @@
           "fair_in": 0.001558
         },
         "net_s": {
-          "label": "Net-S (ONNX, 0.013s)",
+          "label": "Net-S (Ours, 0.013s)",
           "desc": "Single-Stage GSO-Net",
           "file": "meshes/dev_5065_net_s.bin",
           "ka": 0.0238,
@@ -233,7 +233,7 @@
           "fair_in": 0.001558
         },
         "net_c": {
-          "label": "Net-C (ONNX, 0.013s)",
+          "label": "Net-C (Ours, 0.013s)",
           "desc": "Coarse Stage GSO-Net",
           "file": "meshes/dev_5065_net_c.bin",
           "ka": 0.0493,
@@ -244,7 +244,7 @@
           "fair_in": 0.001558
         },
         "net_cf": {
-          "label": "Net-CF (ONNX, 0.026s)",
+          "label": "Net-CF (Ours, 0.026s)",
           "desc": "Coarse-to-Fine GSO-Net",
           "file": "meshes/dev_5065_net_cf.bin",
           "ka": 0.027,
@@ -286,7 +286,7 @@
           "fair_in": 0.00119
         },
         "net_s": {
-          "label": "Net-S (ONNX, 0.013s)",
+          "label": "Net-S (Ours, 0.013s)",
           "desc": "Single-Stage GSO-Net",
           "file": "meshes/dev_9923_net_s.bin",
           "ka": 0.0502,
@@ -297,7 +297,7 @@
           "fair_in": 0.00119
         },
         "net_c": {
-          "label": "Net-C (ONNX, 0.013s)",
+          "label": "Net-C (Ours, 0.013s)",
           "desc": "Coarse Stage GSO-Net",
           "file": "meshes/dev_9923_net_c.bin",
           "ka": 0.0661,
@@ -308,7 +308,7 @@
           "fair_in": 0.00119
         },
         "net_cf": {
-          "label": "Net-CF (ONNX, 0.026s)",
+          "label": "Net-CF (Ours, 0.026s)",
           "desc": "Coarse-to-Fine GSO-Net",
           "file": "meshes/dev_9923_net_cf.bin",
           "ka": 0.047,
@@ -350,7 +350,7 @@
           "fair_in": 0.001283
         },
         "net_s": {
-          "label": "Net-S (ONNX, 0.013s)",
+          "label": "Net-S (Ours, 0.013s)",
           "desc": "Single-Stage GSO-Net",
           "file": "meshes/dev_4196_net_s.bin",
           "ka": 0.0493,
@@ -361,7 +361,7 @@
           "fair_in": 0.001283
         },
         "net_c": {
-          "label": "Net-C (ONNX, 0.013s)",
+          "label": "Net-C (Ours, 0.013s)",
           "desc": "Coarse Stage GSO-Net",
           "file": "meshes/dev_4196_net_c.bin",
           "ka": 0.0729,
@@ -372,7 +372,7 @@
           "fair_in": 0.001283
         },
         "net_cf": {
-          "label": "Net-CF (ONNX, 0.026s)",
+          "label": "Net-CF (Ours, 0.026s)",
           "desc": "Coarse-to-Fine GSO-Net",
           "file": "meshes/dev_4196_net_cf.bin",
           "ka": 0.0534,
@@ -418,7 +418,7 @@
           "fair": 0.000178
         },
         "net": {
-          "label": "Net (ONNX, 0.015s)",
+          "label": "Net (Ours, 0.015s)",
           "desc": "Unweighted GSO-Net Flatten",
           "file": "meshes/flat_9990_net.bin",
           "iso_cell": 0.000246,
@@ -427,7 +427,7 @@
           "fair": 0.000382
         },
         "net_w": {
-          "label": "Net-W (ONNX, 0.015s)",
+          "label": "Net-W (Ours, 0.015s)",
           "desc": "Curvature-Weighted GSO-Net",
           "file": "meshes/flat_9990_net_w.bin",
           "iso_cell": 0.000203,
@@ -469,7 +469,7 @@
           "fair": 0.000648
         },
         "net": {
-          "label": "Net (ONNX, 0.015s)",
+          "label": "Net (Ours, 0.015s)",
           "desc": "Unweighted GSO-Net Flatten",
           "file": "meshes/flat_2827_net.bin",
           "iso_cell": 0.000334,
@@ -478,7 +478,7 @@
           "fair": 0.000771
         },
         "net_w": {
-          "label": "Net-W (ONNX, 0.015s)",
+          "label": "Net-W (Ours, 0.015s)",
           "desc": "Curvature-Weighted GSO-Net",
           "file": "meshes/flat_2827_net_w.bin",
           "iso_cell": 0.000304,
@@ -520,7 +520,7 @@
           "fair": 0.000988
         },
         "net": {
-          "label": "Net (ONNX, 0.015s)",
+          "label": "Net (Ours, 0.015s)",
           "desc": "Unweighted GSO-Net Flatten",
           "file": "meshes/flat_2808_net.bin",
           "iso_cell": 0.000507,
@@ -529,7 +529,7 @@
           "fair": 0.001051
         },
         "net_w": {
-          "label": "Net-W (ONNX, 0.015s)",
+          "label": "Net-W (Ours, 0.015s)",
           "desc": "Curvature-Weighted GSO-Net",
           "file": "meshes/flat_2808_net_w.bin",
           "iso_cell": 0.00037,
@@ -571,7 +571,7 @@
           "fair": 0.000682
         },
         "net": {
-          "label": "Net (ONNX, 0.015s)",
+          "label": "Net (Ours, 0.015s)",
           "desc": "Unweighted GSO-Net Flatten",
           "file": "meshes/flat_5065_net.bin",
           "iso_cell": 0.000504,
@@ -580,7 +580,7 @@
           "fair": 0.000919
         },
         "net_w": {
-          "label": "Net-W (ONNX, 0.015s)",
+          "label": "Net-W (Ours, 0.015s)",
           "desc": "Curvature-Weighted GSO-Net",
           "file": "meshes/flat_5065_net_w.bin",
           "iso_cell": 0.000429,
@@ -622,7 +622,7 @@
           "fair": 0.000575
         },
         "net": {
-          "label": "Net (ONNX, 0.015s)",
+          "label": "Net (Ours, 0.015s)",
           "desc": "Unweighted GSO-Net Flatten",
           "file": "meshes/flat_9923_net.bin",
           "iso_cell": 0.000376,
@@ -631,7 +631,7 @@
           "fair": 0.000667
         },
         "net_w": {
-          "label": "Net-W (ONNX, 0.015s)",
+          "label": "Net-W (Ours, 0.015s)",
           "desc": "Curvature-Weighted GSO-Net",
           "file": "meshes/flat_9923_net_w.bin",
           "iso_cell": 0.000335,
@@ -673,7 +673,7 @@
           "fair": 0.000524
         },
         "net": {
-          "label": "Net (ONNX, 0.015s)",
+          "label": "Net (Ours, 0.015s)",
           "desc": "Unweighted GSO-Net Flatten",
           "file": "meshes/flat_4196_net.bin",
           "iso_cell": 0.000441,
@@ -682,7 +682,7 @@
           "fair": 0.000626
         },
         "net_w": {
-          "label": "Net-W (ONNX, 0.015s)",
+          "label": "Net-W (Ours, 0.015s)",
           "desc": "Curvature-Weighted GSO-Net",
           "file": "meshes/flat_4196_net_w.bin",
           "iso_cell": 0.000394,

@@ -412,21 +412,30 @@ function downloadObjText(filename, pts) {
     }
   }
   const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
+  a.href = url;
   a.download = filename;
+  a.style.display = "none";
+  document.body.appendChild(a);
   a.click();
-  URL.revokeObjectURL(a.href);
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 /* ---------- Browser ONNX Runtime Engine ---------- */
 
 class GSONetOnnxEngine {
-  constructor(modelsBase, fallbackModelsBase) {
+  constructor(modelsBase, fallbackModelsBase, availableOnnx = []) {
     this.modelsBase = modelsBase;
-    this.fallbackModelsBase = fallbackModelsBase;
+    this.fallbackModelsBase = fallbackModelsBase || "";
+    this.availableOnnx = new Set(availableOnnx);
     this.sessions = new Map();
     this.pending = new Map();
+  }
+
+  hasModel(fileName) {
+    return this.availableOnnx.size === 0 || this.availableOnnx.has(fileName);
   }
 
   async loadModel(fileName, onStatus) {
@@ -492,6 +501,18 @@ class GSONetOnnxEngine {
   async runFlatten2D(pts, fileName, onStatus) {
     const { norm, scaleM } = normalizeGrid(pts);
     const init2d = initialProjection(norm);
+    const makeAnalytical = () => {
+      const fallback3 = new Float64Array(TOTAL_VERTS * 3);
+      for (let i = 0; i < TOTAL_VERTS; i++) {
+        fallback3[i * 3] = init2d[i * 2] * scaleM;
+        fallback3[i * 3 + 1] = init2d[i * 2 + 1] * scaleM;
+        fallback3[i * 3 + 2] = 0.0;
+      }
+      return { pts: fallback3, source: "Flatten-Init Analytical", usedFallbackInit: true };
+    };
+    if (!this.hasModel(fileName) && !this.fallbackModelsBase) {
+      return makeAnalytical();
+    }
     try {
       const { session, source } = await this.loadModel(fileName, onStatus);
       const chw = new Float32Array(3 * TOTAL_VERTS);
@@ -511,13 +532,7 @@ class GSONetOnnxEngine {
       }
       return { pts: out3, source, usedFallbackInit: false };
     } catch {
-      const fallback3 = new Float64Array(TOTAL_VERTS * 3);
-      for (let i = 0; i < TOTAL_VERTS; i++) {
-        fallback3[i * 3] = init2d[i * 2] * scaleM;
-        fallback3[i * 3 + 1] = init2d[i * 2 + 1] * scaleM;
-        fallback3[i * 3 + 2] = 0.0;
-      }
-      return { pts: fallback3, source: "Flatten-Init Analytical", usedFallbackInit: true };
+      return makeAnalytical();
     }
   }
 }
@@ -528,7 +543,11 @@ export class GSONetShowcase {
   constructor(rootEl) {
     this.root = rootEl;
     this.config = getConfig();
-    this.engine = new GSONetOnnxEngine(this.config.modelsBase, this.config.fallbackModelsBase);
+    this.engine = new GSONetOnnxEngine(
+      this.config.modelsBase,
+      this.config.fallbackModelsBase,
+      this.config.availableOnnx || []
+    );
     this.manifest = null;
     this.binCache = new Map();
 
@@ -671,6 +690,9 @@ export class GSONetShowcase {
     this.root.querySelectorAll("[data-dev-method]").forEach((btn) => {
       btn.addEventListener("click", () => {
         this.devMethod = btn.dataset.devMethod;
+        if (this.devMethod === "tno" && this.leftMode === "baseline") {
+          this.leftMode = "input";
+        }
         this.syncControls();
         if (this.customMode) this.runCustomOnnx();
         else this.loadActiveCase();
@@ -680,6 +702,9 @@ export class GSONetShowcase {
     this.root.querySelectorAll("[data-flat-method]").forEach((btn) => {
       btn.addEventListener("click", () => {
         this.flatMethod = btn.dataset.flatMethod;
+        if (this.flatMethod === "tno" && this.leftMode === "baseline") {
+          this.leftMode = "input";
+        }
         this.syncControls();
         if (this.customMode) this.runCustomOnnx();
         else this.loadActiveCase();
@@ -699,6 +724,10 @@ export class GSONetShowcase {
       btn.addEventListener("click", () => {
         if (this.customMode && btn.dataset.leftMode === "baseline") return;
         this.leftMode = btn.dataset.leftMode;
+        if (this.leftMode === "baseline") {
+          if (this.task === "developable" && this.devMethod === "tno") this.devMethod = "net_cf";
+          if (this.task === "flatten" && this.flatMethod === "tno") this.flatMethod = "net_w";
+        }
         this.syncControls();
         this.loadActiveCase();
       });
@@ -724,7 +753,11 @@ export class GSONetShowcase {
     });
 
     q("#btn-export-out")?.addEventListener("click", () => {
-      if (this.rightPts) downloadObjText(`gso_${this.task}_output.obj`, this.rightPts);
+      if (!this.rightPts) return;
+      const c = (!this.customMode && this.manifest) ? (this.manifest[this.task] || [])[this.caseIdx] : null;
+      const tag = this.customMode ? "custom" : (c ? c.id : "case");
+      const m = this.task === "developable" ? this.devMethod : (this.task === "flatten" ? this.flatMethod : `s${this.denNoise}`);
+      downloadObjText(`gso_${this.task}_${tag}_${m}.obj`, this.rightPts);
     });
 
     const uploadEl = q("#studio-file-upload");
@@ -888,6 +921,7 @@ export class GSONetShowcase {
       this.leftPts = this.customPts;
       this._updateViewNorm(this.customPts);
 
+      let customBanner = "";
       if (this.task === "developable") {
         if (this.devMethod === "net_s") {
           const r = await this.engine.runSingle3D(this.customPts, "Developable_Net-S.onnx", (m) => this.setStatus(m));
@@ -908,15 +942,22 @@ export class GSONetShowcase {
         const r = await this.engine.runFlatten2D(this.customPts, fn, (m) => this.setStatus(m));
         this.rightPts = r.pts;
         this.lastRunMode = r.usedFallbackInit ? "Flatten-Init (Analytical)" : `${r.source} · ${fn}`;
+        if (r.usedFallbackInit) {
+          customBanner = "Custom Flatten uses Flatten-Init preview (only Developable & Stage-1 ONNX weights are bundled)";
+        }
       } else {
         const r = await this.engine.runSingle3D(this.customPts, "pretrained_auto_en-de.onnx", (m) => this.setStatus(m));
         this.rightPts = r.pts;
-        this.lastRunMode = `${r.source} · Fair-UNet`;
+        this.lastRunMode = `${r.source} · Stage-1 Fair-UNet`;
       }
 
       this.lastOnnxMs = performance.now() - t0;
       this.renderScenes();
-      this.setStatus(`Custom Mesh (${this.customName}) · ${this.lastRunMode} (${this.lastOnnxMs.toFixed(1)} ms)`, false, true);
+      this.setStatus(
+        customBanner || `Custom Mesh (${this.customName}) · ${this.lastRunMode} (${this.lastOnnxMs.toFixed(1)} ms)`,
+        false,
+        true
+      );
     } catch (err) {
       this.setStatus(`ONNX inference error: ${err.message}`, true);
     }
@@ -1199,7 +1240,7 @@ export class GSONetShowcase {
       const mL = c && leftFlat ? c.methods.tno : null;
       const mR = c ? (c.methods[this.flatMethod] || c.methods.net_w) : null;
       const isoValR = mR ? mR.iso_cell : isoR.mean;
-      const isoValL = mL ? mL.iso_cell : null;
+      const isoValL = mL ? mL.iso_cell : (isoL ? isoL.mean : 0.0);
       const cutPct = mR ? mR.iso_reduction_pct : 0.0;
       const rName = this.flatMethod.toUpperCase().replace("_", "-");
 
@@ -1210,8 +1251,8 @@ export class GSONetShowcase {
       setTxt("#hud-v1", leftFlat ? isoValL.toExponential(3) : (c ? c.methods.input.ka : kL.mean).toFixed(4));
       setTxt("#hud-l2", `2D ${rName} loss_iso-cell`);
       setTxt("#hud-v2", isoValR.toExponential(3));
-      setTxt("#hud-l3", "Isometry Cut vs. Init");
-      setTxt("#hud-v3", `${cutPct.toFixed(2)}%`);
+      setTxt("#hud-l3", this.customMode ? "Projection Mode" : "Isometry Cut vs. Init");
+      setTxt("#hud-v3", this.customMode ? "Flatten-Init (2D)" : `${cutPct.toFixed(2)}%`);
       setTxt("#hud-l4", "Source");
       setTxt("#hud-v4", this.lastOnnxMs > 0 ? `${this.lastRunMode} (${this.lastOnnxMs.toFixed(0)} ms)` : mR?.label || this.lastRunMode);
       this._setLegend(
